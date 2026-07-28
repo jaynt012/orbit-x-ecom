@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="logo.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Privacy Policy | ORBIT PRECISION</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -161,11 +162,50 @@
                     href="about.html">About</a>
             </div>
             <button
-                class="bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
+                class="hidden md:block bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
                 onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
                 Out</button>
+            <!-- Mobile: Cart + Hamburger -->
+            <div class="flex md:hidden items-center gap-4">
+                <a class="text-on-surface-variant hover:text-primary transition-colors" href="cart.html">
+                    <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+                </a>
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+        <div
+            class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+            <div class="flex justify-end mb-8">
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="products.html">Products</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="cart.html">Cart</a>
+                <hr class="border-outline-variant">
+                <button
+                    class="text-center bg-red-600 text-white px-6 py-3 rounded-full font-label-caps text-[12px] uppercase tracking-widest hover:bg-red-700 transition-all"
+                    onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
+                    Out</button>
+            </nav>
+        </div>
+    </div>
     <main class="relative pt-[120px] pb-stack-lg min-h-screen">
         <!-- Ambient Shader Background -->
 
@@ -355,24 +395,6 @@
                         Download My Data Archive
                         <span class="material-symbols-outlined text-sm">download</span>
                     </button>
-                </div>
-            </div>
-        </section>
-        <!-- Dynamic Interaction: Data Policy Acceptance -->
-        <section class="mt-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-            <div
-                class="p-stack-md bg-primary text-on-primary rounded-xl flex flex-col md:flex-row justify-between items-center gap-stack-md shadow-[0_20px_50px_rgba(195,245,255,0.1)]">
-                <div>
-                    <h3 class="font-headline-lg text-2xl font-bold tracking-tight mb-1">Updated for Q4 2026</h3>
-                    <p class="font-body-md text-sm opacity-80">By continuing to use ORBIT services, you acknowledge the
-                        terms above.</p>
-                </div>
-                <div class="flex gap-4">
-                    <button
-                        class="px-8 py-3 bg-on-primary text-primary font-label-caps text-label-caps font-black rounded-full hover:bg-on-primary/90 transition-colors">Acknowledge</button>
-                    <button
-                        class="px-8 py-3 border border-on-primary/30 text-on-primary font-label-caps text-label-caps font-black rounded-full hover:bg-white/10 transition-colors">Print
-                        PDF</button>
                 </div>
             </div>
         </section>

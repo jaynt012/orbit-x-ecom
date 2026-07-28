@@ -20,7 +20,7 @@ app.use(session({
 }));
 
 // Serve frontend static files
-app.use(express.static(path.join(__dirname, '../frontend')));
+app.use(express.static(path.join(__dirname, '../frontend'), { extensions: ['html'] }));
 
 // Initialize SQLite Database
 const db = new sqlite3.Database('./database.sqlite', (err) => {

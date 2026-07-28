@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="logo.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>ORBIT | Initialize Account</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -175,8 +176,13 @@
     <!-- Navigation Shell (Suppressed as per rules for transactional page, but Logo remains for brand identity) -->
     <header
         class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-md backdrop-blur-md">
-        <a class="font-headline-lg text-headline-lg font-black tracking-tighter text-on-surface"
-            href="index.html">ORBIT</a>
+        <div class="flex items-center gap-0 text-white">
+            <div class="w-22 h-14 -my-2">
+                <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
+            </div>
+            <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                    href="index.html">ORBIT</a></h2>
+        </div>
         <a class="font-technical-data text-technical-data text-on-surface-variant hover:text-primary transition-all duration-300"
             href="login.html">
             ALREADY INITIALIZED? <span class="text-primary-fixed-dim font-bold ml-2">LOGIN</span>
@@ -196,9 +202,6 @@
             </div>
             <!-- Signup Form -->
             <form action="#" class="flex flex-col gap-stack-md">
-                <a id="auth-btn"
-                    class="text-white text-sm font-medium leading-normal cursor-pointer transition-colors px-4 py-2 rounded-full"
-                    style="background-color: var(--color-primary, #00e5ff); color: black;">Login</a>
                 <!-- Full Name Field -->
                 <div class="flex flex-col gap-2 kinetic-border">
                     <label class="font-technical-data text-technical-data text-on-surface-variant flex justify-between"

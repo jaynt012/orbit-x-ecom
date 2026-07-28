@@ -4,6 +4,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="logo.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>ORBIT | The Collection</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -167,7 +168,12 @@
         class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
         <div
             class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-            <div class="font-headline-lg text-headline-lg tracking-tighter text-primary"><a href="index.html">ORBIT</a>
+            <div class="flex items-center gap-0 text-white">
+                <div class="w-22 h-14 -my-2">
+                    <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
+                </div>
+                <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                        href="index.html">ORBIT</a></h2>
             </div>
             <div class="hidden md:flex items-center gap-stack-md font-technical-data text-technical-data">
                 <a class="text-on-surface-variant hover:text-primary transition-colors duration-300"
@@ -183,10 +189,41 @@
                     <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
                 </a>
                 <a id="auth-btn"
-                    class="active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+                    class="hidden md:inline-block active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+                <button class="md:hidden text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
             </div>
         </div>
     </nav>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+        <div
+            class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+            <div class="flex justify-end mb-8">
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="profile.html">Profile</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="cart.html">Cart</a>
+                <hr class="border-outline-variant">
+                <a id="mobile-auth-btn"
+                    class="text-center active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+            </nav>
+        </div>
+    </div>
     <main class="pt-20">
         <!-- Hero Section -->
         <section
@@ -486,27 +523,32 @@
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const authBtn = document.getElementById('auth-btn');
-            if (authBtn) {
-                try {
-                    const res = await fetch('/api/auth/me');
-                    if (res.ok) {
-                        authBtn.textContent = 'LOG OUT';
-                        authBtn.className = 'active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
-                        authBtn.style = '';
-                        authBtn.onclick = () => {
+            const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+            const buttons = [authBtn, mobileAuthBtn].filter(Boolean);
+
+            try {
+                const res = await fetch('/api/auth/me');
+                if (res.ok) {
+                    buttons.forEach(btn => {
+                        btn.textContent = 'LOG OUT';
+                        btn.className = 'text-center active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                        btn.style = '';
+                        btn.onclick = () => {
                             fetch('/api/auth/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
                         };
-                    } else {
-                        authBtn.textContent = 'LOGIN';
-                        authBtn.className = 'active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
-                        authBtn.style = '';
-                        authBtn.onclick = () => {
+                    });
+                } else {
+                    buttons.forEach(btn => {
+                        btn.textContent = 'LOGIN';
+                        btn.className = 'text-center active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
+                        btn.style = '';
+                        btn.onclick = () => {
                             window.location.href = 'login.html';
                         };
-                    }
-                } catch (err) {
-                    console.error(err);
+                    });
                 }
+            } catch (err) {
+                console.error(err);
             }
         });
     </script>

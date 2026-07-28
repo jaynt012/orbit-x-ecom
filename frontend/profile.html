@@ -3,6 +3,7 @@
 
 <head>
   <meta charset="utf-8">
+  <link rel="icon" type="image/png" href="logo.png">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>ORBIT | Neural Profile</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -152,8 +153,13 @@
     class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
     <div
       class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-      <div class="font-headline-lg text-headline-lg tracking-tighter text-primary dark:text-primary-fixed-dim"><a
-          href="index.html">ORBIT</a></div>
+      <div class="flex items-center gap-0 text-white">
+        <div class="w-22 h-14 -my-2">
+          <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
+        </div>
+        <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+            href="index.html">ORBIT</a></h2>
+      </div>
       <div class="hidden md:flex items-center gap-stack-md">
         <a class="font-technical-data text-technical-data text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300"
           href="index.html">Home</a>
@@ -164,12 +170,51 @@
       </div>
       <div class="flex items-center gap-4">
         <button
-          class="bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
+          class="hidden md:block bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
           onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
           Out</button>
+        <!-- Mobile: Cart + Hamburger -->
+        <div class="flex md:hidden items-center gap-4">
+          <a class="text-on-surface-variant hover:text-primary transition-colors" href="cart.html">
+            <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+          </a>
+          <button class="text-white hover:text-primary-container transition-colors"
+            onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+            <span class="material-symbols-outlined text-[28px]">menu</span>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
+
+  <!-- Mobile Slide-out Menu -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+    <div
+      class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+      <div class="flex justify-end mb-8">
+        <button class="text-white hover:text-primary-container transition-colors"
+          onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+          <span class="material-symbols-outlined text-[28px]">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6">
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="index.html">Home</a>
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="products.html">Products</a>
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="cart.html">Cart</a>
+        <hr class="border-outline-variant">
+        <button
+          class="text-center bg-red-600 text-white px-6 py-3 rounded-full font-label-caps text-[12px] uppercase tracking-widest hover:bg-red-700 transition-all"
+          onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
+          Out</button>
+      </nav>
+    </div>
+  </div>
   <main class="pt-20 pb-stack-lg blueprint-grid">
     <!-- Profile Hero Section -->
     <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg pt-stack-lg">

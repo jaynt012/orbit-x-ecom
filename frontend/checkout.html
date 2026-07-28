@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" href="logo.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>ORBIT | Initialize Transfer</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -161,15 +162,11 @@
         class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
         <div
             class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-            <div class="flex items-center gap-4 text-white">
-                <div class="size-6 text-primary-container">
-                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
-                            fill="currentColor"></path>
-                    </svg>
+            <div class="flex items-center gap-0 text-white">
+                <div class="w-22 h-14 -my-2">
+                    <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
                 </div>
-                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
                         href="index.html">ORBIT</a></h2>
             </div>
             <div class="hidden md:flex flex-1 justify-end gap-8">
@@ -186,8 +183,42 @@
                     </a>
                 </div>
             </div>
+            <!-- Mobile: Cart + Hamburger -->
+            <div class="flex md:hidden items-center gap-4">
+                <a class="text-white hover:text-primary-container transition-colors" href="cart.html">
+                    <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+                </a>
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+            </div>
         </div>
     </header>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+        <div
+            class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+            <div class="flex justify-end mb-8">
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="products.html">Products</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="profile.html">Profile</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="cart.html">Cart</a>
+            </nav>
+        </div>
+    </div>
 
     <main
         class="flex-grow pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-[800px] mx-auto w-full relative z-10">

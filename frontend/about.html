@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>ORBIT | About</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap"
+    rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#9cf0ff",
+            "on-tertiary-fixed-variant": "#41474e",
+            "inverse-primary": "#006875",
+            "outline-variant": "#3b494c",
+            "tertiary-fixed-dim": "#c1c7cf",
+            "surface-variant": "#333535",
+            "on-secondary-fixed-variant": "#474646",
+            "on-background": "#e2e2e2",
+            "on-tertiary-container": "#545a60",
+            "on-secondary-fixed": "#1c1b1b",
+            "surface-container": "#1e2020",
+            "on-surface": "#e2e2e2",
+            "background": "#121414",
+            "secondary-container": "#4a4949",
+            "error": "#ffb4ab",
+            "surface-tint": "#00daf3",
+            "primary": "#c3f5ff",
+            "tertiary-fixed": "#dde3eb",
+            "surface-container-low": "#1a1c1c",
+            "on-primary-fixed": "#001f24",
+            "surface-container-lowest": "#0c0f0f",
+            "surface-dim": "#121414",
+            "on-error": "#690005",
+            "primary-container": "#00e5ff",
+            "on-tertiary": "#2b3137",
+            "on-primary-fixed-variant": "#004f58",
+            "inverse-on-surface": "#2f3131",
+            "tertiary": "#e8edf5",
+            "surface-container-highest": "#333535",
+            "error-container": "#93000a",
+            "surface-bright": "#37393a",
+            "secondary-fixed": "#e5e2e1",
+            "inverse-surface": "#e2e2e2",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#00626e",
+            "on-tertiary-fixed": "#161c22",
+            "on-surface-variant": "#bac9cc",
+            "secondary": "#c8c6c5",
+            "primary-fixed-dim": "#00daf3",
+            "outline": "#849396",
+            "secondary-fixed-dim": "#c8c6c5",
+            "on-secondary": "#313030",
+            "tertiary-container": "#cbd1d9",
+            "surface-container-high": "#282a2b",
+            "surface": "#121414",
+            "on-primary": "#00363d",
+            "on-secondary-container": "#bab8b7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "stack-md": "24px",
+            "gutter": "24px",
+            "margin-desktop": "80px",
+            "stack-lg": "64px",
+            "margin-mobile": "20px",
+            "container-max": "1440px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Sora"],
+            "headline-lg": ["Sora"],
+            "headline-xl": ["Sora"],
+            "label-caps": ["Geist"],
+            "technical-data": ["Geist"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    body {
+      background-color: #121414;
+      color: #e2e2e2;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: #9cf0ff;
+      box-shadow: 0 0 30px rgba(0, 218, 243, 0.15);
+    }
+
+    .cyan-glow {
+      filter: drop-shadow(0 0 15px rgba(0, 218, 243, 0.4));
+    }
+
+    .hero-gradient {
+      background: radial-gradient(circle at 50% 50%, rgba(0, 218, 243, 0.1) 0%, rgba(18, 20, 20, 0) 70%);
+    }
+
+    .blueprint-line {
+      background: linear-gradient(90deg, transparent, rgba(156, 240, 255, 0.2), transparent);
+      height: 1px;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="font-body-md text-body-md antialiased">
+  <!-- TopNavBar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
+    <div
+      class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="flex items-center gap-0 text-white">
+        <div class="w-22 h-14 -my-2">
+          <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
+        </div>
+        <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+            href="index.html">ORBIT</a></h2>
+      </div>
+      <div class="hidden md:flex flex-1 justify-end gap-8">
+        <div class="flex items-center gap-9">
+          <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+            href="products.html">Products</a>
+
+
+          <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+            href="profile.html">Profile</a>
+          <a class="text-primary-container flex items-center justify-center" href="cart.html">
+            <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+          </a>
+        </div>
+      </div>
+      <!-- Mobile: Cart + Hamburger -->
+      <div class="flex md:hidden items-center gap-4">
+        <a class="text-white hover:text-primary-container transition-colors" href="cart.html">
+          <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+        </a>
+        <button class="text-white hover:text-primary-container transition-colors"
+          onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+          <span class="material-symbols-outlined text-[28px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-out Menu -->
+  <div id="mobile-menu"
+    class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+      onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+    <div
+      class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+      <div class="flex justify-end mb-8">
+        <button class="text-white hover:text-primary-container transition-colors"
+          onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+          <span class="material-symbols-outlined text-[28px]">close</span>
+        </button>
+      </div>
+      <nav class="flex flex-col gap-6">
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="products.html">Products</a>
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="profile.html">Profile</a>
+        <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+          href="cart.html">Cart</a>
+      </nav>
+    </div>
+  </div>
+  <!-- Hero Section -->
+  <section
+    class="relative min-h-[921px] flex flex-col justify-center items-center text-center px-margin-mobile md:px-margin-desktop overflow-hidden hero-gradient">
+    <div class="absolute inset-0 z-0">
+
+    </div>
+    <div class="relative z-10 max-w-4xl">
+      <h1 class="font-headline-xl text-headline-xl mb-stack-md text-white">Engineering the Human Experience</h1>
+      <p
+        class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary-fixed opacity-90 tracking-wide">
+        Obsidian performance, luminous data.
+      </p>
+      <div class="mt-stack-lg flex justify-center">
+        <div class="w-1 h-24 bg-gradient-to-b from-primary-fixed to-transparent opacity-50"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Mission Section -->
+  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-background">
+    <div class="max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-stack-lg">
+      <div class="w-full md:w-1/2">
+        <h2 class="font-label-caps text-label-caps text-primary-fixed mb-stack-sm tracking-[0.3em]">PURPOSE</h2>
+        <p class="font-headline-lg text-headline-lg-mobile md:text-headline-lg leading-tight text-on-background">
+          Our Mission: To merge biological precision with architectural hardware.
+        </p>
+      </div>
+      <div class="w-full md:w-1/2 text-on-surface-variant leading-relaxed">
+        <p class="mb-gutter">
+          At ORBIT, we don't just build wearables; we architect extensions of the self. By synthesizing high-performance
+          materials with zero-latency data processing, we create an interface that feels less like a device and more
+          like a biological upgrade.
+        </p>
+        <div class="blueprint-line my-stack-md opacity-20"></div>
+        <p class="font-technical-data text-technical-data italic">
+          Ref: //ARCHITECTURE_PROTOCOL_01
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- Philosophy Bento Grid -->
+  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface-container-lowest">
+    <div class="max-w-container-max mx-auto">
+      <h2 class="font-headline-lg text-headline-lg mb-stack-lg text-center">Core Pillars</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        <!-- Pillar 1: Precision -->
+        <div class="glass-card p-stack-md flex flex-col gap-stack-sm">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl mb-stack-sm">target</span>
+          <h3 class="font-headline-lg text-2xl text-on-surface">Precision</h3>
+          <p class="text-on-surface-variant">Real-time biometrics with 0.1ms synchronization, capturing the cadence of
+            your existence without hesitation.</p>
+          <div class="mt-auto pt-stack-md">
+            <span class="font-technical-data text-technical-data text-primary-fixed">LATENCY: &lt; 0.1MS</span>
+          </div>
+        </div>
+        <!-- Pillar 2: Integrity -->
+        <div class="glass-card p-stack-md flex flex-col gap-stack-sm">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl mb-stack-sm">lock_person</span>
+          <h3 class="font-headline-lg text-2xl text-on-surface">Integrity</h3>
+          <p class="text-on-surface-variant">Quantum-resistant encryption layers ensure your biological data remains
+            yours—uncompromised and absolute.</p>
+          <div class="mt-auto pt-stack-md">
+            <span class="font-technical-data text-technical-data text-primary-fixed">ENCRYPTION: AES-Q512</span>
+          </div>
+        </div>
+        <!-- Pillar 3: Endurance -->
+        <div class="glass-card p-stack-md flex flex-col gap-stack-sm">
+          <span class="material-symbols-outlined text-primary-fixed text-4xl mb-stack-sm">battery_charging_full</span>
+          <h3 class="font-headline-lg text-2xl text-on-surface">Endurance</h3>
+          <p class="text-on-surface-variant">A custom-lithium architectural cell providing 21 days of continuous
+            high-fidelity tracking on a single charge.</p>
+          <div class="mt-auto pt-stack-md">
+            <span class="font-technical-data text-technical-data text-primary-fixed">UPTIME: 504 HOURS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Engineering focus Section -->
+  <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-background overflow-hidden">
+    <div class="max-w-container-max mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+        <div class="lg:col-span-5 flex flex-col gap-stack-md">
+          <h2 class="font-headline-xl text-headline-xl text-on-surface">Architectural Hardware.</h2>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4 group">
+              <div class="w-2 h-2 rounded-full bg-primary-fixed"></div>
+              <span
+                class="font-technical-data text-technical-data uppercase tracking-widest text-on-surface-variant">Titanium-G5
+                Core Chassis</span>
+            </div>
+            <div class="flex items-center gap-4 group">
+              <div class="w-2 h-2 rounded-full bg-primary-fixed opacity-60"></div>
+              <span
+                class="font-technical-data text-technical-data uppercase tracking-widest text-on-surface-variant">Monolithic
+                Optical Array</span>
+            </div>
+            <div class="flex items-center gap-4 group">
+              <div class="w-2 h-2 rounded-full bg-primary-fixed opacity-30"></div>
+              <span
+                class="font-technical-data text-technical-data uppercase tracking-widest text-on-surface-variant">Synaptic-Haptic
+                Engine</span>
+            </div>
+          </div>
+          <p class="text-on-surface-variant mt-stack-md max-w-md">
+            Every component is milled from solid blocks of aerospace-grade titanium and sapphire, house-tuned for
+            maximum signal integrity and zero parasitic vibration.
+          </p>
+        </div>
+        <div class="lg:col-span-7 relative">
+          <div class="relative rounded-xl overflow-hidden border border-white/5 shadow-inner">
+            <img class="w-full h-auto object-cover opacity-90"
+              data-alt="An ultra-high-definition, cinematic macro explosion view of the internal components of a futuristic obsidian smartwatch. The image showcases precision-engineered titanium gears, glowing cyan fiber-optic sensors, and a semi-transparent sapphire crystal motherboard. The lighting is low-key with sharp cyan highlights reflecting off cold black surfaces. The background is a pitch-black void, emphasizing the complex, architectural beauty of the internal tech."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZoBfPjYK9yPpOk_mahyR9mxroaq0RQ4hqV4WElhHIpkl_p-YBtUQSsx__pHBpDHTfBmt5jFSQ1rGx57Psugf7nKDp7BR4nCBk8o956rxKT78sk-zmMpU_H78omgxI4c7xfo2TUhUZ2QdbHBFaJPx8ctoJ2s_BFPo9zrSvQ_5UEmRRb1f_GdKeCSzIGN6GgZik5D6KSlES2JwZKeuze4JGRbjJo4_D-GKHdIc_EXUU-gNVqeR4E-ek0NiIwnxTqFc3GuUMEQ-MrJD1" />
+            <!-- Overlay Glows -->
+            <div class="absolute inset-0 pointer-events-none hero-gradient opacity-30"></div>
+            <div class="absolute bottom-8 left-8 p-4 glass-card rounded-lg">
+              <p class="font-technical-data text-technical-data text-primary-fixed">X-RAY VIEW: V0.45</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CTA Section -->
+  <section class="py-32 bg-surface-container-lowest border-y border-white/5 text-center">
+    <div class="max-w-2xl mx-auto px-margin-mobile">
+      <h2 class="font-headline-lg text-headline-lg mb-stack-md">Ready to Transcend?</h2>
+      <p class="text-on-surface-variant mb-stack-lg">Join the elite cohort of performance architects defining the future
+        of human biology.</p>
+      <button
+        class="bg-primary-fixed text-on-primary-fixed px-10 py-4 font-bold text-lg hover:shadow-[0_0_20px_rgba(156,240,255,0.4)] transition-all transform hover:-translate-y-1"
+        onclick="window.location.href='products.html'">
+        Explore the Collection
+      </button>
+    </div>
+  </section>
+  </main>
+  <!-- Footer -->
+  <footer
+    class="bg-surface-container-lowest text-primary-fixed font-technical-data text-technical-data w-full py-stack-lg border-t border-white/5 duration-200">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-stack-md max-w-container-max mx-auto">
+      <div class="font-headline-lg text-headline-lg text-on-surface">ORBIT</div>
+      <div class="flex gap-8">
+        <a class="text-on-tertiary-container hover:text-primary-fixed transition-colors" href="privacy.html">Privacy
+          Policy</a>
+        <a class="text-on-tertiary-container hover:text-primary-fixed transition-colors" href="terms.html">Terms of
+          Service</a>
+      </div>
+      <div class="text-on-tertiary-container">
+        © 2026 ORBIT PRECISION. ALL RIGHTS RESERVED.
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Simple intersection observer for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('opacity-100', 'translate-y-0');
+          entry.target.classList.remove('opacity-0', 'translate-y-10');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.glass-card, section h2, section p').forEach(el => {
+      el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+      observer.observe(el);
+    });
+
+    // Custom cursor or subtle mouse interaction
+    document.addEventListener('mousemove', (e) => {
+      const gradient = document.querySelector('.hero-gradient');
+      if (gradient) {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / window.innerHeight) * 100;
+        gradient.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(0, 218, 243, 0.12) 0%, rgba(18, 20, 20, 0) 70%)`;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="logo.png">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>ORBIT X | Beyond Precision</title>
     <link
@@ -84,15 +85,11 @@
     <!-- Shared TopNavBar -->
     <header class="fixed top-0 w-full z-50 glass border-b border-outline-variant px-6 md:px-10 py-3">
         <div class="max-w-[1280px] mx-auto flex items-center justify-between whitespace-nowrap">
-            <div class="flex items-center gap-4 text-white">
-                <div class="size-6 text-primary-container">
-                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
-                            fill="currentColor"></path>
-                    </svg>
+            <div class="flex items-center gap-0 text-white">
+                <div class="w-22 h-14 -my-2">
+                    <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
                 </div>
-                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
                         href="index.html">ORBIT</a></h2>
             </div>
             <div class="hidden md:flex flex-1 justify-end gap-8">
@@ -101,6 +98,8 @@
                         href="products.html">Products</a>
                     <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
                         href="profile.html">Profile</a>
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                        href="about.html">About</a>
                     <a class="text-white hover:text-primary-container transition-colors flex items-center justify-center"
                         href="cart.html">
                         <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
@@ -109,18 +108,66 @@
                 <a id="auth-btn"
                     class="active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
             </div>
+            <!-- Mobile: Cart + Hamburger -->
+            <div class="flex md:hidden items-center gap-4">
+                <a class="text-white hover:text-primary-container transition-colors" href="cart.html">
+                    <span class="material-symbols-outlined text-[22px]">shopping_cart</span>
+                </a>
+                <button id="mobile-menu-btn" class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.toggle('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">menu</span>
+                </button>
+            </div>
         </div>
     </header>
+
+    <!-- Mobile Slide-out Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] translate-x-full transition-transform duration-300 ease-in-out md:hidden">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')"></div>
+        <!-- Drawer -->
+        <div
+            class="absolute right-0 top-0 h-full w-72 bg-surface/95 backdrop-blur-xl border-l border-outline-variant flex flex-col p-6">
+            <div class="flex justify-end mb-8">
+                <button class="text-white hover:text-primary-container transition-colors"
+                    onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+                    <span class="material-symbols-outlined text-[28px]">close</span>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-6">
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="products.html">Products</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="profile.html">Profile</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="cart.html">Cart</a>
+                <a class="text-white text-lg font-medium hover:text-primary-container transition-colors"
+                    href="about.html">About</a>
+                <hr class="border-outline-variant">
+                <a id="mobile-auth-btn"
+                    class="text-center active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-3 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+            </nav>
+        </div>
+    </div>
     <div class="h-[300vh] w-full relative">
         <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-[#0c0f0f]">
             <canvas id="hero-canvas" class="w-full h-full object-cover"></canvas>
-            
-            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none"></div>
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(0,229,255,0.08),transparent_50%)] pointer-events-none"></div>
 
-            <div id="hero-overlay-text" class="absolute inset-0 flex flex-col justify-center pb-[15vh] pl-4 md:pl-10 w-full pointer-events-none">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none">
+            </div>
+            <div
+                class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(0,229,255,0.08),transparent_50%)] pointer-events-none">
+            </div>
+
+            <div id="hero-overlay-text"
+                class="absolute inset-0 flex flex-col justify-center pb-[15vh] pl-4 md:pl-10 w-full pointer-events-none">
                 <div class="max-w-xl flex flex-col items-start">
-                    <h1 class="text-6xl md:text-8xl font-headline-xl text-white font-bold tracking-tight mb-2 drop-shadow-[0_0_30px_rgba(0,229,255,0.3)] glow-text">ORBIT X</h1>
+                    <h1
+                        class="text-6xl md:text-8xl font-headline-xl text-white font-bold tracking-tight mb-2 drop-shadow-[0_0_30px_rgba(0,229,255,0.3)] glow-text">
+                        ORBIT X</h1>
                     <p class="text-lg md:text-xl text-gray-400 font-body-md tracking-normal pl-3">Beyond precision</p>
                 </div>
             </div>
@@ -360,15 +407,12 @@
     <footer class="bg-background py-20 px-6 md:px-10 border-t border-white/5">
         <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
             <div class="col-span-1 md:col-span-1">
-                <div class="flex items-center gap-2 text-white mb-8">
-                    <div class="size-6 text-primary-container">
-                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
-                                fill="currentColor"></path>
-                        </svg>
+                <div class="flex items-center gap-0 text-white">
+                    <div class="w-22 h-14 -my-2">
+                        <img src="logo.png" alt="ORBIT logo" class="w-full h-full object-contain">
                     </div>
-                    <span class="font-bold text-2xl tracking-tight font-headline-lg">ORBIT</span>
+                    <h2 class="text-white text-xl font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                            href="index.html">ORBIT</a></h2>
                 </div>
                 <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
                     Pioneering the next generation of wearable technology with precision engineering and
@@ -420,27 +464,32 @@
     <script>
         document.addEventListener('DOMContentLoaded', async () => {
             const authBtn = document.getElementById('auth-btn');
-            if (authBtn) {
-                try {
-                    const res = await fetch('/api/auth/me');
-                    if (res.ok) {
-                        authBtn.textContent = 'LOG OUT';
-                        authBtn.className = 'active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
-                        authBtn.style = '';
-                        authBtn.onclick = () => {
+            const mobileAuthBtn = document.getElementById('mobile-auth-btn');
+            const buttons = [authBtn, mobileAuthBtn].filter(Boolean);
+
+            try {
+                const res = await fetch('/api/auth/me');
+                if (res.ok) {
+                    buttons.forEach(btn => {
+                        btn.textContent = 'LOG OUT';
+                        btn.className = 'text-center active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                        btn.style = '';
+                        btn.onclick = () => {
                             fetch('/api/auth/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
                         };
-                    } else {
-                        authBtn.textContent = 'LOGIN';
-                        authBtn.className = 'active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
-                        authBtn.style = '';
-                        authBtn.onclick = () => {
+                    });
+                } else {
+                    buttons.forEach(btn => {
+                        btn.textContent = 'LOGIN';
+                        btn.className = 'text-center active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
+                        btn.style = '';
+                        btn.onclick = () => {
                             window.location.href = 'login.html';
                         };
-                    }
-                } catch (err) {
-                    console.error(err);
+                    });
                 }
+            } catch (err) {
+                console.error(err);
             }
         });
     </script>
