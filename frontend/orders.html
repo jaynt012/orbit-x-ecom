@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ORBIT | Secure Order Log</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&family=Inter:wght@100..900&family=Geist:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#cbd1d9",
+                        "error-container": "#93000a",
+                        "outline": "#849396",
+                        "surface-container-low": "#1a1c1c",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#2b3137",
+                        "on-secondary-fixed-variant": "#474646",
+                        "inverse-on-surface": "#2f3131",
+                        "inverse-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#e8edf5",
+                        "surface-tint": "#00daf3",
+                        "on-tertiary-fixed": "#161c22",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-dim": "#121414",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#545a60",
+                        "on-primary-fixed": "#001f24",
+                        "background": "#121414",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-primary": "#00363d",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-variant": "#333535",
+                        "surface-container": "#1e2020",
+                        "primary-container": "#00e5ff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3b494c",
+                        "primary-fixed": "#9cf0ff",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-primary-container": "#00626e",
+                        "surface": "#121414",
+                        "tertiary-fixed": "#dde3eb",
+                        "inverse-primary": "#006875",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#37393a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#c3f5ff",
+                        "on-secondary": "#313030",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "stack-md": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["Geist"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Sora"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .status-glow-active {
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+            border-color: rgba(0, 229, 255, 0.4);
+        }
+
+        .status-glow-transit {
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+            border-color: rgba(255, 204, 0, 0.3);
+            color: #FFCC00;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface-container-lowest text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
+        <div
+            class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex items-center gap-4 text-white">
+                <div class="size-6 text-primary-container">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                        href="index.html">ORBIT</a></h2>
+            </div>
+            <div class="hidden md:flex flex-1 justify-end gap-8">
+                <div class="flex items-center gap-9">
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                        href="products.html">Products</a>
+
+
+                    <a class="text-primary-container text-sm font-medium leading-normal transition-colors"
+                        href="profile.html">Profile</a>
+                    <a class="text-white hover:text-primary-container transition-colors flex items-center justify-center"
+                        href="cart.html">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main
+        class="flex-grow pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-[1000px] mx-auto w-full relative z-10">
+
+        <div class="mb-stack-lg flex justify-between items-end">
+            <div>
+                <a href="profile.html"
+                    class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors mb-4 text-sm font-technical-data">
+                    <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+                    Back to Profile
+                </a>
+                <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-2">SECURE ORDER LOG</h1>
+                <p
+                    class="font-technical-data text-technical-data text-on-surface-variant uppercase tracking-widest text-[12px]">
+                    Archived Requisitions & Active Shipments</p>
+            </div>
+        </div>
+
+        <div id="orders-list" class="space-y-6">
+            <!-- Orders will be injected by JS -->
+        </div>
+    </main>
+
+    <!-- Glassmorphic Background Decals -->
+    <div
+        class="fixed top-[20%] left-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none -z-10">
+    </div>
+    <div
+        class="fixed bottom-[-10%] right-[-5%] w-[300px] h-[300px] bg-primary-fixed-dim/5 rounded-full blur-[80px] pointer-events-none -z-10">
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest w-full py-12 border-t border-outline-variant/20 relative z-10 mt-auto">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-stack-md max-w-container-max mx-auto">
+            <div class="font-headline-lg text-headline-lg text-on-surface">ORBIT</div>
+            <div class="flex gap-stack-md">
+                <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+                    href="privacy.html">Privacy Policy</a>
+                <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+                    href="terms.html">Terms of Service</a>
+            </div>
+            <div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant">
+                © 2026 ORBIT PRECISION. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+</body>
+<script>
+    async function loadOrders() {
+        try {
+            const res = await fetch('/api/orders');
+            if (!res.ok) {
+                if (res.status === 401) window.location.href = 'login.html';
+                return;
+            }
+
+            const orders = await res.json();
+            const list = document.getElementById('orders-list');
+            list.innerHTML = '';
+
+            if (orders.length === 0) {
+                list.innerHTML = '<p class="text-on-surface-variant font-technical-data">No active or past requisitions found.</p>';
+            } else {
+                orders.forEach(order => {
+                    const el = document.createElement('div');
+                    el.className = 'glass-card rounded-2xl p-6 md:p-8 border border-white/5 relative overflow-hidden group';
+
+                    const dateObj = new Date(order.created_at);
+                    const dateStr = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                    let itemsHtml = '';
+                    if (order.items && order.items.length > 0) {
+                        // just show the first item as the main preview
+                        const mainItem = order.items[0];
+                        let itemsCountText = order.items.length > 1 ? `+ ${order.items.length - 1} more items` : '';
+
+                        itemsHtml = `
+                        <div class="border-t border-outline-variant/30 py-6">
+                            <div class="flex gap-6 items-center">
+                                <div class="w-16 h-16 rounded-md bg-surface-container-highest overflow-hidden border border-white/10 flex-shrink-0">
+                                    <img src="${mainItem.image_url}" alt="${mainItem.name}" class="w-full h-full object-cover mix-blend-screen opacity-90">
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="font-technical-data text-sm text-white font-bold tracking-widest uppercase mb-1">${mainItem.name}</h3>
+                                    <p class="font-technical-data text-on-surface-variant text-[12px] uppercase">Qty: ${mainItem.quantity} ${itemsCountText ? '• ' + itemsCountText : ''}</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="font-technical-data text-white font-bold tracking-widest">$${order.total.toFixed(2)}</span>
+                                </div>
+                            </div>
+                        </div>
+                        `;
+                    }
+
+                    const isDelivered = order.status === 'DELIVERED';
+                    const statusClass = isDelivered ? 'status-glow-active bg-primary-container/5 text-primary-fixed-dim' : 'status-glow-transit bg-[#FFCC00]/5 text-[#FFCC00]';
+                    const statusIcon = isDelivered ? '<span class="material-symbols-outlined text-[14px]">check_circle</span>' : '<span class="w-1.5 h-1.5 bg-[#FFCC00] rounded-full animate-pulse"></span>';
+
+                    el.innerHTML = `
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="font-technical-data text-white text-lg tracking-widest">#${order.tracking_number}</span>
+                                <div class="flex items-center gap-2 px-3 py-1 rounded-full border ${statusClass} text-[10px] font-bold uppercase tracking-widest">
+                                    ${statusIcon}
+                                    ${order.status}
+                                </div>
+                            </div>
+                            <div class="font-technical-data text-on-surface-variant text-[12px] uppercase">
+                                Initiated: <span class="text-white">${dateStr}</span>
+                            </div>
+                        </div>
+
+                        ${itemsHtml}
+
+                        <div class="flex flex-col md:flex-row justify-between items-center pt-6 border-t border-outline-variant/30 gap-4">
+                            <a href="#" class="font-technical-data text-primary-fixed-dim hover:text-primary text-[12px] uppercase tracking-widest flex items-center gap-2 transition-colors">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span>
+                                ${isDelivered ? 'View Delivery Logistics' : 'Track Shipment Logistics'}
+                            </a>
+                            <button class="px-6 py-2 bg-surface-container-highest text-white font-technical-data text-[12px] uppercase tracking-widest rounded-lg hover:bg-white hover:text-black transition-all">
+                                View Invoice
+                            </button>
+                        </div>
+                    `;
+                    list.appendChild(el);
+                });
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    loadOrders();
+</script>
+
+</html>

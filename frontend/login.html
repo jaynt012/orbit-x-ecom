@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ORBIT | Authenticate</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&amp;family=Inter:wght@100..900&amp;family=Geist:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#cbd1d9",
+                        "error-container": "#93000a",
+                        "outline": "#849396",
+                        "surface-container-low": "#1a1c1c",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#2b3137",
+                        "on-secondary-fixed-variant": "#474646",
+                        "inverse-on-surface": "#2f3131",
+                        "inverse-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#e8edf5",
+                        "surface-tint": "#00daf3",
+                        "on-tertiary-fixed": "#161c22",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-dim": "#121414",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#545a60",
+                        "on-primary-fixed": "#001f24",
+                        "background": "#121414",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-primary": "#00363d",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-variant": "#333535",
+                        "surface-container": "#1e2020",
+                        "primary-container": "#00e5ff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3b494c",
+                        "primary-fixed": "#9cf0ff",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-primary-container": "#00626e",
+                        "surface": "#121414",
+                        "tertiary-fixed": "#dde3eb",
+                        "inverse-primary": "#006875",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#37393a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#c3f5ff",
+                        "on-secondary": "#313030",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "stack-md": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["Geist"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Sora"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .input-glow:focus {
+            border-bottom-color: #00daf3;
+            box-shadow: 0 4px 12px -4px rgba(0, 218, 243, 0.3);
+        }
+
+        .neon-glow-btn {
+            box-shadow: 0 0 20px rgba(0, 218, 243, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .neon-glow-btn:hover {
+            box-shadow: 0 0 30px rgba(0, 218, 243, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, rgba(0, 218, 243, 0.2), transparent);
+            position: absolute;
+            top: -10px;
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% {
+                top: -5%;
+                opacity: 0;
+            }
+
+            5% {
+                opacity: 1;
+            }
+
+            95% {
+                opacity: 1;
+            }
+
+            100% {
+                top: 105%;
+                opacity: 0;
+            }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface-container-lowest text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-hidden">
+    <!-- Backgroun Particle Canvas -->
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+    <!-- Main Content Container -->
+    <main class="relative z-10 min-h-screen flex items-center justify-center px-margin-mobile md:px-margin-desktop">
+        <!-- Animated Background Element -->
+        <div class="absolute inset-0 z-0 overflow-hidden opacity-30 pointer-events-none">
+
+        </div>
+        <!-- Login Card -->
+        <div class="relative w-full max-w-[480px] group">
+            <div class="scanline"></div>
+            <div
+                class="glass-card rounded-xl p-stack-lg flex flex-col items-center gap-stack-md relative overflow-hidden">
+                <!-- Brand Anchor (Identity) -->
+                <div class="w-full flex justify-between items-start mb-stack-sm">
+                    <div class="flex flex-col">
+                        <span class="font-headline-lg text-headline-lg font-black tracking-tighter text-on-surface"><a
+                                href="index.html">ORBIT</a></span>
+                        <span class="font-label-caps text-label-caps text-primary tracking-[0.3em] mt-1">PRECISION
+                            SYSTEMS</span>
+                    </div>
+                    <div
+                        class="h-10 w-10 flex items-center justify-center rounded-lg border border-white/10 bg-white/5">
+                        <span class="material-symbols-outlined text-primary" data-icon="lock">lock</span>
+                    </div>
+                </div>
+                <!-- Header Text -->
+                <div class="w-full text-left space-y-2">
+                    <h1 class="font-headline-lg text-headline-lg text-on-surface leading-none">Authentication</h1>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Identify yourself to access the orbital
+                        interface.</p>
+                </div>
+                <!-- Form Section -->
+                <form id="loginForm" class="w-full space-y-stack-md mt-4">
+                    <!-- Access ID -->
+                    <div class="space-y-2">
+                        <label class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                            for="access-id">Access ID</label>
+                        <div class="relative group/input">
+                            <input
+                                class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant px-0 py-3 font-technical-data text-technical-data text-on-surface placeholder:text-on-surface-variant/30 focus:ring-0 focus:border-primary-fixed transition-all outline-none input-glow"
+                                id="access-id" placeholder="name@orbit-precision.com" type="email" required />
+                            <span
+                                class="material-symbols-outlined absolute right-0 top-3 text-on-surface-variant/50 text-sm group-focus-within/input:text-primary transition-colors"
+                                data-icon="alternate_email">alternate_email</span>
+                        </div>
+                    </div>
+                    <!-- Security Key -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-end">
+                            <label class="font-label-caps text-label-caps text-on-surface-variant uppercase"
+                                for="security-key">Security Key</label>
+                            <a class="font-technical-data text-technical-data text-primary/70 hover:text-primary transition-colors"
+                                href="#">Forgot Key?</a>
+                        </div>
+                        <div class="relative group/input">
+                            <input
+                                class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant px-0 py-3 font-technical-data text-technical-data text-on-surface placeholder:text-on-surface-variant/30 focus:ring-0 focus:border-primary-fixed transition-all outline-none input-glow"
+                                id="security-key" placeholder="••••••••••••" type="password" required />
+                            <span
+                                class="material-symbols-outlined absolute right-0 top-3 text-on-surface-variant/50 text-sm group-focus-within/input:text-primary transition-colors"
+                                data-icon="key">key</span>
+                        </div>
+                    </div>
+                    <!-- Actions -->
+                    <div class="pt-stack-md flex flex-col gap-4">
+                        <button type="submit"
+                            class="w-full py-4 bg-primary-fixed-dim text-on-primary font-headline-lg-mobile text-[16px] font-bold tracking-widest uppercase neon-glow-btn rounded-lg active:scale-[0.98] transition-transform">
+                            AUTHENTICATE
+                        </button>
+                        <div class="flex items-center justify-center gap-2 pt-2">
+                            <span class="font-body-md text-body-md text-on-surface-variant">New operator?</span>
+                            <a class="font-body-md text-body-md text-primary font-semibold hover:underline underline-offset-4 decoration-primary/30 transition-all"
+                                href="signup.html">Initialize New Account</a>
+                        </div>
+                    </div>
+                </form>
+                <!-- Technical Footer Decoration -->
+                <div
+                    class="w-full mt-stack-md border-t border-white/5 pt-stack-sm flex justify-between items-center opacity-40">
+                    <div class="flex items-center gap-4">
+                        <div class="flex flex-col">
+                            <span class="font-label-caps text-[8px] uppercase text-on-surface-variant">Link
+                                Status</span>
+                            <span class="font-technical-data text-[10px] text-primary">ENCRYPTED</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-label-caps text-[8px] uppercase text-on-surface-variant">Version</span>
+                            <span class="font-technical-data text-[10px] text-on-surface">V2.4.0_OB</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-1">
+                        <div class="w-1 h-3 bg-primary/40 rounded-full animate-pulse"></div>
+                        <div class="w-1 h-3 bg-primary/20 rounded-full animate-pulse [animation-delay:200ms]"></div>
+                        <div class="w-1 h-3 bg-primary/60 rounded-full animate-pulse [animation-delay:400ms]"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Kinetic Obsidian Floating Orbs -->
+            <div
+                class="absolute -top-12 -right-12 w-32 h-32 bg-primary/10 blur-[60px] rounded-full -z-10 group-hover:bg-primary/20 transition-colors duration-1000">
+            </div>
+            <div
+                class="absolute -bottom-12 -left-12 w-48 h-48 bg-primary-fixed-dim/5 blur-[80px] rounded-full -z-10 group-hover:bg-primary-fixed-dim/10 transition-colors duration-1000">
+            </div>
+        </div>
+    </main>
+    <!-- Footer Identity from Shared Components -->
+    <footer class="fixed bottom-0 left-0 w-full z-20 pointer-events-none">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center gap-4 px-margin-mobile md:px-margin-desktop py-stack-md w-full max-w-container-max mx-auto">
+            <span class="font-technical-data text-technical-data text-on-surface-variant/40 tracking-wider">
+                © 2026 ORBIT PRECISION. ALL RIGHTS RESERVED.
+            </span>
+            <div class="flex gap-stack-md pointer-events-auto">
+                <a class="font-technical-data text-technical-data text-on-surface-variant/40 hover:text-primary transition-colors"
+                    href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Particle Background Logic
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const particleCount = 60;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.init();
+            }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
+                this.size = Math.random() * 1.5;
+                this.alpha = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(0, 218, 243, ${this.alpha})`;
+                ctx.fill();
+            }
+        }
+
+        function createParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        createParticles();
+        animate();
+
+        // Mouse interaction for particles
+        window.addEventListener('mousemove', (e) => {
+            particles.forEach(p => {
+                const dx = e.clientX - p.x;
+                const dy = e.clientY - p.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 100) {
+                    p.vx += dx * 0.0001;
+                    p.vy += dy * 0.0001;
+                }
+            });
+        });
+        // Form submission API Call
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            const email = document.getElementById('access-id').value;
+            const password = document.getElementById('security-key').value;
+
+            btn.innerHTML = '<span class="flex items-center justify-center gap-3"><span class="animate-spin material-symbols-outlined">progress_activity</span> AUTHENTICATING...</span>';
+            btn.classList.add('opacity-80');
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                let data;
+                try {
+                    data = await response.json();
+                } catch (e) {
+                    data = { error: 'Invalid response from server' };
+                }
+
+                if (response.ok) {
+                    btn.innerHTML = 'AUTHENTICATED';
+                    btn.classList.remove('bg-primary-fixed-dim');
+                    btn.classList.add('bg-green-500');
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 1000);
+                } else {
+                    btn.innerHTML = 'FAILED: ' + (data.error || 'ERROR');
+                    btn.classList.remove('bg-primary-fixed-dim');
+                    btn.classList.add('bg-red-500');
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('bg-red-500');
+                        btn.classList.add('bg-primary-fixed-dim');
+                    }, 3000);
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = 'NETWORK ERROR';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 3000);
+            }
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                try {
+                    const res = await fetch('/api/me');
+                    if (res.ok) {
+                        // Logged in
+                        authBtn.textContent = 'Log Out';
+                        // Apply red style
+                        if (authBtn.tagName === 'BUTTON') {
+                            authBtn.className = 'active:scale-95 transition-transform text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700';
+                        } else {
+                            authBtn.className = 'active:scale-95 transition-transform text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                            authBtn.style = '';
+                        }
+                        authBtn.onclick = () => {
+                            fetch('/api/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
+                        };
+                    } else {
+                        // Not logged in
+                        authBtn.textContent = 'Login';
+                        // Apply primary style
+                        if (authBtn.tagName === 'BUTTON') {
+                            authBtn.className = 'active:scale-95 transition-transform bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest neon-glow-primary';
+                        } else {
+                            authBtn.className = 'text-black bg-primary-container px-4 py-2 rounded-full text-sm font-bold uppercase tracking-widest cursor-pointer hover:opacity-80 transition-opacity';
+                            authBtn.style = '';
+                        }
+                        authBtn.onclick = () => {
+                            window.location.href = 'login.html';
+                        };
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

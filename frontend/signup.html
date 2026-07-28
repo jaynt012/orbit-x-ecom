@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ORBIT | Initialize Account</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&amp;family=Inter:wght@100..900&amp;family=Geist:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .neon-glow-primary {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+        }
+
+        .neon-glow-primary:hover {
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.5);
+        }
+
+        .kinetic-border {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kinetic-border::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00daf3, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .kinetic-border:focus-within::after {
+            transform: translateX(100%);
+        }
+
+        /* Custom scrollbar for technical aesthetics */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0c0f0f;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333535;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00daf3;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#cbd1d9",
+                        "error-container": "#93000a",
+                        "outline": "#849396",
+                        "surface-container-low": "#1a1c1c",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#2b3137",
+                        "on-secondary-fixed-variant": "#474646",
+                        "inverse-on-surface": "#2f3131",
+                        "inverse-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-background": "#e2e2e2",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#e8edf5",
+                        "surface-tint": "#00daf3",
+                        "on-tertiary-fixed": "#161c22",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-dim": "#121414",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#545a60",
+                        "on-primary-fixed": "#001f24",
+                        "background": "#121414",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-primary": "#00363d",
+                        "secondary": "#c8c6c5",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-variant": "#333535",
+                        "surface-container": "#1e2020",
+                        "primary-container": "#00e5ff",
+                        "on-primary-fixed-variant": "#004f58",
+                        "surface-container-lowest": "#0c0f0f",
+                        "on-error-container": "#ffdad6",
+                        "outline-variant": "#3b494c",
+                        "primary-fixed": "#9cf0ff",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-primary-container": "#00626e",
+                        "surface": "#121414",
+                        "tertiary-fixed": "#dde3eb",
+                        "inverse-primary": "#006875",
+                        "surface-container-high": "#282a2b",
+                        "surface-bright": "#37393a",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "on-surface": "#e2e2e2",
+                        "primary": "#c3f5ff",
+                        "on-secondary": "#313030",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "64px",
+                        "container-max": "1440px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "margin-desktop": "80px",
+                        "stack-md": "24px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["Geist"],
+                        "headline-lg-mobile": ["Sora"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Geist"],
+                        "headline-xl": ["Sora"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Ambient Background Shader -->
+    <div class="fixed inset-0 z-0 pointer-events-none opacity-40">
+
+    </div>
+    <!-- Navigation Shell (Suppressed as per rules for transactional page, but Logo remains for brand identity) -->
+    <header
+        class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-md backdrop-blur-md">
+        <a class="font-headline-lg text-headline-lg font-black tracking-tighter text-on-surface"
+            href="index.html">ORBIT</a>
+        <a class="font-technical-data text-technical-data text-on-surface-variant hover:text-primary transition-all duration-300"
+            href="login.html">
+            ALREADY INITIALIZED? <span class="text-primary-fixed-dim font-bold ml-2">LOGIN</span>
+        </a>
+    </header>
+    <!-- Main Registration Canvas -->
+    <main class="relative z-10 flex-grow flex items-center justify-center px-margin-mobile py-24">
+        <div
+            class="w-full max-w-[520px] glass-panel rounded-xl p-stack-md md:p-stack-lg flex flex-col gap-stack-md border border-white/5">
+            <!-- Identity Header -->
+            <div class="flex flex-col gap-2">
+                <span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase">Phase 01:
+                    Onboarding</span>
+                <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Expand the Orbit</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Synchronize your digital signature
+                    with the precision-engineered network.</p>
+            </div>
+            <!-- Signup Form -->
+            <form action="#" class="flex flex-col gap-stack-md">
+                <a id="auth-btn"
+                    class="text-white text-sm font-medium leading-normal cursor-pointer transition-colors px-4 py-2 rounded-full"
+                    style="background-color: var(--color-primary, #00e5ff); color: black;">Login</a>
+                <!-- Full Name Field -->
+                <div class="flex flex-col gap-2 kinetic-border">
+                    <label class="font-technical-data text-technical-data text-on-surface-variant flex justify-between"
+                        for="full_name">
+                        <span>FULL NAME</span>
+                        <span class="text-[10px] opacity-40">REQUIRED</span>
+                    </label>
+                    <input
+                        class="bg-transparent border-b border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-technical-data text-headline-lg-mobile md:text-2xl py-3 px-0 placeholder:text-surface-container-highest transition-all duration-300 outline-none"
+                        id="full_name" placeholder="ALEXANDER VANCE" type="text" />
+                </div>
+                <!-- Access ID Field -->
+                <div class="flex flex-col gap-2 kinetic-border">
+                    <label class="font-technical-data text-technical-data text-on-surface-variant flex justify-between"
+                        for="access_id">
+                        <span>ACCESS ID (EMAIL)</span>
+                        <span class="text-[10px] opacity-40">VERIFICATION REQUIRED</span>
+                    </label>
+                    <input
+                        class="bg-transparent border-b border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-technical-data text-headline-lg-mobile md:text-2xl py-3 px-0 placeholder:text-surface-container-highest transition-all duration-300 outline-none"
+                        id="access_id" placeholder="VANCE@ORBIT.TECH" type="email" />
+                </div>
+                <!-- Create Security Key Field -->
+                <div class="flex flex-col gap-2 kinetic-border">
+                    <label class="font-technical-data text-technical-data text-on-surface-variant flex justify-between"
+                        for="security_key">
+                        <span>CREATE SECURITY KEY</span>
+                        <span class="material-symbols-outlined text-[14px] cursor-help"
+                            title="Minimum 12 characters required">info</span>
+                    </label>
+                    <div class="relative">
+                        <input
+                            class="w-full bg-transparent border-b border-outline-variant focus:border-primary-fixed-dim focus:ring-0 text-on-surface font-technical-data text-headline-lg-mobile md:text-2xl py-3 px-0 placeholder:text-surface-container-highest transition-all duration-300 outline-none"
+                            id="security_key" placeholder="••••••••••••" type="password" />
+                        <button
+                            class="absolute right-0 bottom-4 text-on-surface-variant hover:text-primary transition-colors"
+                            type="button">
+                        </button>
+                    </div>
+                </div>
+                <!-- Privacy/Notification Options -->
+                <div class="flex items-start gap-3 mt-2 group cursor-pointer">
+                    <div class="relative flex items-center pt-1">
+                        <input
+                            class="peer h-5 w-5 rounded border-outline-variant bg-surface-container-low text-primary-fixed-dim focus:ring-primary focus:ring-offset-0 transition-all"
+                            id="priority_list" type="checkbox" />
+                    </div>
+                    <label
+                        class="font-technical-data text-technical-data text-on-surface-variant leading-relaxed select-none group-hover:text-on-surface transition-colors"
+                        for="priority_list">
+                        Join the priority list for architectural updates and experimental hardware drops.
+                    </label>
+                </div>
+                <!-- Primary Action -->
+                <button
+                    class="mt-stack-sm bg-primary-container text-on-primary-container font-headline-lg text-[18px] py-5 rounded-lg neon-glow-primary hover:scale-[1.02] active:scale-[0.98] transition-all duration-500 uppercase tracking-widest font-black"
+                    type="submit">
+                    INITIALIZE ACCOUNT
+                </button>
+            </form>
+            <!-- Legal Footer -->
+            <div class="pt-stack-sm border-t border-white/5">
+                <p class="font-technical-data text-[11px] text-on-surface-variant/60 leading-tight">
+                    BY INITIALIZING, YOU CONSENT TO ORBIT'S NEURAL INTERFACE PROTOCOLS AND DATA ENCRYPTION STANDARDS.
+                    <a class="text-primary-fixed underline hover:text-primary" href="terms.html">VIEW ARCHITECTURE
+                        TERMS</a>.
+                </p>
+            </div>
+        </div>
+    </main>
+    <!-- Kinetic Footer Decoration -->
+    <footer
+        class="relative z-10 w-full px-margin-mobile md:px-margin-desktop py-stack-md flex flex-col md:flex-row justify-between items-center gap-4 opacity-50">
+        <div class="font-technical-data text-[12px] text-on-surface-variant tracking-widest uppercase">
+            © 2026 ORBIT PRECISION. ALL RIGHTS RESERVED.
+        </div>
+        <div class="flex gap-gutter font-technical-data text-[12px] text-on-surface-variant">
+            <span class="flex items-center gap-2"><span
+                    class="w-1 h-1 rounded-full bg-primary-fixed-dim animate-pulse"></span> SYSTEM: OPERATIONAL</span>
+            <span class="hidden md:inline">LOC: 40.7128° N, 74.0060° W</span>
+        </div>
+    </footer>
+    <!-- Glassmorphic Overlay Decorations -->
+    <div
+        class="fixed top-[20%] right-[-5%] w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none">
+    </div>
+    <div
+        class="fixed bottom-[-10%] left-[-5%] w-[300px] h-[300px] bg-primary-fixed-dim/10 rounded-full blur-[80px] pointer-events-none">
+    </div>
+    <script>
+        // Simple micro-interaction for input fields
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.classList.add('scale-[1.01]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.classList.remove('scale-[1.01]');
+            });
+        });
+
+        // Form submission API Call
+        document.querySelector('form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            const name = document.getElementById('full_name').value;
+            const email = document.getElementById('access_id').value;
+            const password = document.getElementById('security_key').value;
+
+            btn.innerHTML = '<span class="flex items-center justify-center gap-3"><span class="animate-spin material-symbols-outlined">progress_activity</span> CONNECTING...</span>';
+            btn.classList.add('opacity-80');
+
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                let data;
+                try {
+                    data = await response.json();
+                } catch (e) {
+                    data = { error: 'Invalid response from server' };
+                }
+
+                if (response.ok) {
+                    btn.innerHTML = 'INITIALIZED';
+                    btn.classList.remove('bg-primary-container');
+                    btn.classList.add('bg-green-500');
+                    setTimeout(() => {
+                        window.location.href = 'profile.html';
+                    }, 1000);
+                } else {
+                    btn.innerHTML = 'FAILED: ' + (data.error || 'ERROR');
+                    btn.classList.remove('bg-primary-container');
+                    btn.classList.add('bg-red-500');
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.classList.remove('bg-red-500');
+                        btn.classList.add('bg-primary-container');
+                    }, 3000);
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = 'NETWORK ERROR';
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 3000);
+            }
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                try {
+                    const res = await fetch('/api/me');
+                    if (res.ok) {
+                        // Logged in
+                        authBtn.textContent = 'Log Out';
+                        // Apply red style
+                        if (authBtn.tagName === 'BUTTON') {
+                            authBtn.className = 'active:scale-95 transition-transform text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700';
+                        } else {
+                            authBtn.className = 'active:scale-95 transition-transform text-white px-4 py-2 rounded-full font-bold text-sm tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                            authBtn.style = '';
+                        }
+                        authBtn.onclick = () => {
+                            fetch('/api/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
+                        };
+                    } else {
+                        // Not logged in
+                        authBtn.textContent = 'Login';
+                        // Apply primary style
+                        if (authBtn.tagName === 'BUTTON') {
+                            authBtn.className = 'active:scale-95 transition-transform bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest neon-glow-primary';
+                        } else {
+                            authBtn.className = 'text-black bg-primary-container px-4 py-2 rounded-full text-sm font-bold uppercase tracking-widest cursor-pointer hover:opacity-80 transition-opacity';
+                            authBtn.style = '';
+                        }
+                        authBtn.onclick = () => {
+                            window.location.href = 'login.html';
+                        };
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

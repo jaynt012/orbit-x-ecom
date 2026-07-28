@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Terms of Service | ORBIT</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-cyan: #c3f5ff;
+        }
+
+        body {
+            background-color: #121414;
+            color: #e2e2e2;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            border-left: 1px solid var(--glass-border);
+        }
+
+        .kinetic-glow {
+            box-shadow: 0 0 15px rgba(195, 245, 255, 0.1);
+        }
+
+        .blueprint-line {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #121414;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333535;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #849396;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#474646",
+                        "secondary": "#c8c6c5",
+                        "primary": "#c3f5ff",
+                        "inverse-surface": "#e2e2e2",
+                        "background": "#121414",
+                        "surface-variant": "#333535",
+                        "surface-container-high": "#282a2b",
+                        "outline": "#849396",
+                        "on-tertiary-fixed": "#161c22",
+                        "on-primary-container": "#00626e",
+                        "primary-fixed-dim": "#00daf3",
+                        "on-secondary": "#313030",
+                        "on-secondary-container": "#bab8b7",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "secondary-container": "#4a4949",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "error": "#ffb4ab",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "outline-variant": "#3b494c",
+                        "surface-container": "#1e2020",
+                        "on-error-container": "#ffdad6",
+                        "on-error": "#690005",
+                        "tertiary-container": "#cbd1d9",
+                        "error-container": "#93000a",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "surface-tint": "#00daf3",
+                        "tertiary": "#e8edf5",
+                        "surface-dim": "#121414",
+                        "inverse-on-surface": "#2f3131",
+                        "on-surface-variant": "#bac9cc",
+                        "surface": "#121414",
+                        "primary-container": "#00e5ff",
+                        "on-primary": "#00363d",
+                        "secondary-fixed": "#e5e2e1",
+                        "primary-fixed": "#9cf0ff",
+                        "surface-bright": "#37393a",
+                        "surface-container-lowest": "#0c0f0f",
+                        "inverse-primary": "#006875",
+                        "tertiary-fixed": "#dde3eb",
+                        "surface-container-low": "#1a1c1c",
+                        "on-tertiary": "#2b3137",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-highest": "#333535",
+                        "on-background": "#e2e2e2",
+                        "on-tertiary-container": "#545a60"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "8px",
+                        "stack-md": "24px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "stack-lg": "64px",
+                        "margin-desktop": "80px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Sora"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "technical-data": ["Geist"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-transparent backdrop-blur-xl dark:bg-transparent border-b border-white/10">
+        <div
+            class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-stack-sm w-full max-w-container-max mx-auto">
+            <div
+                class="font-headline-lg text-headline-lg font-black tracking-tighter text-on-surface dark:text-on-surface">
+                <a href="index.html">ORBIT</a></div>
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps"
+                    href="index.html">Home</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps"
+                    href="products.html">Products</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-caps text-label-caps"
+                    href="about.html">About</a>
+            </div>
+            <button
+                class="bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
+                onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
+                Out</button>
+        </div>
+    </nav>
+    <!-- Hero / Title Section -->
+    <section class="relative pt-40 pb-20 px-margin-mobile md:px-margin-desktop overflow-hidden">
+
+        <div class="relative z-10 max-w-container-max mx-auto text-center md:text-left">
+            <p class="font-technical-data text-technical-data text-primary uppercase tracking-[0.3em] mb-4">Legal
+                Framework v2.4</p>
+            <h1 class="font-headline-xl text-headline-xl text-on-surface mb-6">Terms of <span
+                    class="text-primary-fixed-dim">Service</span></h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                Please read these terms carefully. They contain important information about your rights and obligations
+                as a user of the ORBIT precision ecosystem.
+            </p>
+            <div
+                class="mt-stack-md flex gap-4 items-center justify-center md:justify-start font-technical-data text-technical-data text-on-surface-variant border-l-2 border-primary/20 pl-4 italic">
+                <span>Last Updated: November 14, 2026</span>
+            </div>
+        </div>
+    </section>
+    <!-- Main Content Grid -->
+    <main class="relative z-10 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Sticky Navigation Side Panel -->
+            <aside class="hidden lg:block lg:col-span-3">
+                <div class="sticky top-32 space-y-4">
+                    <p class="font-label-caps text-label-caps text-outline mb-6">Quick Navigation</p>
+                    <nav class="flex flex-col gap-2">
+                        <a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2 border-l-2 border-transparent hover:border-primary pl-4 font-technical-data text-technical-data"
+                            href="#acceptance">
+                            01 Acceptance of Terms
+                        </a>
+                        <a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2 border-l-2 border-transparent hover:border-primary pl-4 font-technical-data text-technical-data"
+                            href="#obligations">
+                            02 User Obligations
+                        </a>
+                        <a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2 border-l-2 border-transparent hover:border-primary pl-4 font-technical-data text-technical-data"
+                            href="#intellectual">
+                            03 Intellectual Property
+                        </a>
+                        <a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2 border-l-2 border-transparent hover:border-primary pl-4 font-technical-data text-technical-data"
+                            href="#liability">
+                            04 Liability &amp; Risk
+                        </a>
+                        <a class="group flex items-center gap-3 text-on-surface-variant hover:text-primary transition-colors py-2 border-l-2 border-transparent hover:border-primary pl-4 font-technical-data text-technical-data"
+                            href="#termination">
+                            05 Termination
+                        </a>
+                    </nav>
+                </div>
+            </aside>
+            <!-- Legal Text Content -->
+            <div class="lg:col-span-9 space-y-stack-lg">
+                <!-- Section 01 -->
+                <section class="glass-card p-8 rounded-xl scroll-mt-32" id="acceptance">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md flex items-center gap-4">
+                        <span class="text-primary font-technical-data text-body-md opacity-50">01/</span>
+                        Acceptance of Terms
+                    </h2>
+                    <div class="font-body-md text-body-md text-on-surface-variant space-y-4 leading-relaxed">
+                        <p>
+                            By accessing or using the ORBIT precision hardware, mobile applications, and cloud-based
+                            services (collectively, the "Services"), you acknowledge that you have read, understood, and
+                            agree to be bound by these Terms of Service.
+                        </p>
+                        <p>
+                            If you do not agree to these terms, you must immediately cease all use of the Services.
+                            ORBIT reserves the right to modify these terms at any time. Your continued use of the
+                            Services following any updates constitutes acceptance of the new terms.
+                        </p>
+                    </div>
+                </section>
+                <!-- Section 02 -->
+                <section class="glass-card p-8 rounded-xl scroll-mt-32" id="obligations">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md flex items-center gap-4">
+                        <span class="text-primary font-technical-data text-body-md opacity-50">02/</span>
+                        User Obligations
+                    </h2>
+                    <div class="font-body-md text-body-md text-on-surface-variant space-y-6">
+                        <p>As a user of the ORBIT ecosystem, you agree to the following responsibilities:</p>
+                        <ul class="space-y-4">
+                            <li class="flex gap-4 items-start group">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform"
+                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                <div>
+                                    <strong class="text-on-surface block mb-1">Accurate Information</strong>
+                                    <p class="font-technical-data">Provide and maintain true, accurate, and complete
+                                        information during registration and use of biometric tracking features.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4 items-start group">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform"
+                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                <div>
+                                    <strong class="text-on-surface block mb-1">Security Standards</strong>
+                                    <p class="font-technical-data">Maintain the confidentiality of your account
+                                        credentials. You are solely responsible for all activities occurring under your
+                                        account.</p>
+                                </div>
+                            </li>
+                            <li class="flex gap-4 items-start group">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-125 transition-transform"
+                                    style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                <div>
+                                    <strong class="text-on-surface block mb-1">Lawful Conduct</strong>
+                                    <p class="font-technical-data">Use the Services only for lawful purposes and in
+                                        accordance with all local, state, and international regulations.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+                <!-- Section 03: Intellectual Property (Bento Card Style) -->
+                <section class="scroll-mt-32" id="intellectual">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                        <div class="glass-card p-8 rounded-xl md:col-span-1">
+                            <h2
+                                class="font-headline-lg text-headline-lg text-on-surface mb-stack-md flex items-center gap-4">
+                                <span class="text-primary font-technical-data text-body-md opacity-50">03/</span>
+                                IP Rights
+                            </h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                                All proprietary code, hardware designs, interface layouts, and algorithmic frameworks
+                                are the exclusive property of ORBIT PRECISION. Reproduction or reverse-engineering is
+                                strictly prohibited.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-surface-container p-8 rounded-xl flex flex-col justify-center border-l-4 border-primary kinetic-glow">
+                            <p class="font-technical-data text-technical-data text-primary mb-2 uppercase">Licensing
+                                Notice</p>
+                            <p class="font-body-md text-body-md text-on-surface font-medium italic">
+                                "Our software is licensed, not sold. We grant you a limited, non-exclusive license to
+                                use the interface for personal health optimization."
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 04: Liability -->
+                <section class="glass-card p-8 rounded-xl scroll-mt-32" id="liability">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md flex items-center gap-4">
+                        <span class="text-primary font-technical-data text-body-md opacity-50">04/</span>
+                        Liability &amp; Risk
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="blueprint-line pb-4">
+                            <h3 class="text-primary font-technical-data text-technical-data uppercase mb-2">Health
+                                Disclaimer</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">ORBIT is not a medical device.
+                                Data provided is for informational purposes and should not replace professional medical
+                                advice.</p>
+                        </div>
+                        <div class="blueprint-line pb-4">
+                            <h3 class="text-primary font-technical-data text-technical-data uppercase mb-2">Limitation
+                                of Liability</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">To the maximum extent permitted
+                                by law, ORBIT shall not be liable for any indirect, incidental, special, or
+                                consequential damages resulting from the use or inability to use our products.</p>
+                        </div>
+                        <div class="pb-4">
+                            <h3 class="text-primary font-technical-data text-technical-data uppercase mb-2">Service
+                                Availability</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">We strive for 99.9% uptime but
+                                do not guarantee that our cloud services will be uninterrupted or error-free at all
+                                times.</p>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 05: Contact Callout -->
+                <section class="relative group" id="termination">
+                    <div
+                        class="absolute inset-0 bg-primary/5 rounded-xl blur-xl group-hover:bg-primary/10 transition-all duration-700">
+                    </div>
+                    <div
+                        class="relative glass-card p-10 rounded-xl flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div class="text-center md:text-left">
+                            <h3 class="font-headline-lg text-headline-lg text-on-surface mb-2">Questions?</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant">Our legal team is here to
+                                clarify any aspect of our framework.</p>
+                        </div>
+                        <a class="bg-transparent border border-primary text-primary px-8 py-4 rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-background transition-all duration-300"
+                            href="mailto:legal@orbit-precision.com">
+                            Contact Legal
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5">
+        <div
+            class="flex flex-col md:flex-row justify-between items-start gap-stack-lg px-margin-mobile md:px-margin-desktop py-stack-lg w-full max-w-container-max mx-auto">
+            <div class="flex flex-col gap-4">
+                <div class="font-headline-lg text-headline-lg font-black text-on-surface">ORBIT</div>
+                <p class="font-technical-data text-technical-data text-on-surface-variant max-w-xs">High-performance
+                    wearable technology engineered for the precision athlete.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md w-full md:w-auto">
+                <div class="flex flex-col gap-2">
+                    <p class="font-label-caps text-label-caps text-outline mb-2">Legal</p>
+                    <a class="text-primary font-body-md text-body-md" href="#">Privacy Policy</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">Terms of Service</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <p class="font-label-caps text-label-caps text-outline mb-2">Support</p>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">Help Center</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">Warranty</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <p class="font-label-caps text-label-caps text-outline mb-2">Company</p>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">Press Kit</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">About Us</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <p class="font-label-caps text-label-caps text-outline mb-2">Social</p>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">X / Twitter</a>
+                    <a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md"
+                        href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div
+            class="px-margin-mobile md:px-margin-desktop py-stack-md border-t border-white/5 w-full max-w-container-max mx-auto">
+            <p class="font-technical-data text-technical-data text-on-surface-variant">© 2026 ORBIT PRECISION. ALL
+                RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Intersection Observer for highlight side navigation
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('aside nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'border-primary');
+                link.classList.add('text-on-surface-variant', 'border-transparent');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-primary', 'border-primary');
+                    link.classList.remove('text-on-surface-variant', 'border-transparent');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ORBIT | The Collection</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "tertiary-container": "#cbd1d9",
+                        "primary-container": "#00e5ff",
+                        "on-primary": "#00363d",
+                        "on-tertiary": "#2b3137",
+                        "primary-fixed": "#9cf0ff",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed": "#161c22",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-container-lowest": "#0c0f0f",
+                        "outline": "#849396",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#282a2b",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-variant": "#333535",
+                        "primary": "#c3f5ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00daf3",
+                        "tertiary-fixed": "#dde3eb",
+                        "on-primary-container": "#00626e",
+                        "outline-variant": "#3b494c",
+                        "surface-bright": "#37393a",
+                        "on-background": "#e2e2e2",
+                        "surface": "#121414",
+                        "secondary-fixed": "#e5e2e1",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#545a60",
+                        "primary-fixed-dim": "#00daf3",
+                        "inverse-primary": "#006875",
+                        "surface-dim": "#121414",
+                        "secondary": "#c8c6c5",
+                        "inverse-on-surface": "#2f3131",
+                        "background": "#121414",
+                        "surface-container": "#1e2020",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-secondary-fixed-variant": "#474646",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#313030",
+                        "surface-container-low": "#1a1c1c",
+                        "tertiary": "#e8edf5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "margin-desktop": "80px",
+                        "stack-sm": "8px",
+                        "stack-lg": "64px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Sora"]
+                    },
+                    "fontSize": {
+                        "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #e2e2e2;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: #00daf3;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.15);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+        }
+
+        .btn-primary-glow {
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-glow:hover {
+            box-shadow: 0 0 35px rgba(0, 229, 255, 0.6);
+            transform: scale(1.02);
+        }
+
+        .blueprint-line {
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+        }
+
+        @keyframes pulse-cyan {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        .animate-pulse-cyan {
+            animation: pulse-cyan 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
+        <div
+            class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="font-headline-lg text-headline-lg tracking-tighter text-primary"><a href="index.html">ORBIT</a>
+            </div>
+            <div class="hidden md:flex items-center gap-stack-md font-technical-data text-technical-data">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="index.html">Home</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="profile.html">Profile</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="about.html">About</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center"
+                    href="cart.html">
+                    <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                </a>
+                <a id="auth-btn"
+                    class="active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+            </div>
+        </div>
+    </nav>
+    <main class="pt-20">
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-[70vh] flex flex-col items-center justify-center text-center px-margin-mobile overflow-hidden py-stack-lg">
+            <div class="absolute inset-0 z-0 opacity-40">
+
+            </div>
+            <div class="relative z-10 space-y-stack-sm">
+                <span
+                    class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase opacity-80 block animate-pulse-cyan">The
+                    Next Epoch of Precision</span>
+                <h1 class="font-headline-xl text-headline-xl md:text-8xl tracking-tight text-white glow-text">THE ORBIT
+                    COLLECTION</h1>
+                <p class="max-w-2xl mx-auto text-on-surface-variant font-body-md text-lg mt-stack-md">
+                    Engineered beyond the edge of performance. Three distinct architectures designed for the elite, the
+                    operative, and the visionary.
+                </p>
+            </div>
+        </section>
+        <!-- Product Grid -->
+        <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg">
+            <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-gutter">
+                <!-- Products will be injected here by JS -->
+            </div>
+
+        </section>
+        <!-- Technical Comparison -->
+        <section class="bg-surface-container-low py-stack-lg">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="mb-stack-md text-center md:text-left">
+                    <h2 class="font-headline-lg text-headline-lg text-white mb-2">Technical Manifest</h2>
+                    <p class="font-technical-data text-on-surface-variant uppercase tracking-widest text-xs">
+                        Cross-variant operational analysis</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="text-left border-b border-outline-variant/20">
+                                <th class="py-6 px-4 font-label-caps text-on-surface-variant">Specification</th>
+                                <th class="py-6 px-4 font-headline-lg text-xl text-primary">Luxury</th>
+                                <th class="py-6 px-4 font-headline-lg text-xl text-primary">Tactical</th>
+                                <th class="py-6 px-4 font-headline-lg text-xl text-primary">Futurist</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-technical-data text-sm">
+                            <tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors">
+                                <td class="py-8 px-4 text-on-surface-variant font-semibold">Display</td>
+                                <td class="py-8 px-4 text-white">2.01" TFT Crystal</td>
+                                <td class="py-8 px-4 text-white">2.01" Anti-Glare TFT</td>
+                                <td class="py-8 px-4 text-white">2.01" Edge AMOLED</td>
+                            </tr>
+                            <tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors">
+                                <td class="py-8 px-4 text-on-surface-variant font-semibold">Body Material</td>
+                                <td class="py-8 px-4 text-white">Zinc-Titanium Alloy</td>
+                                <td class="py-8 px-4 text-white">Reinforced Carbon Fiber</td>
+                                <td class="py-8 px-4 text-white">Polished Obsidian Alloy</td>
+                            </tr>
+                            <tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors">
+                                <td class="py-8 px-4 text-on-surface-variant font-semibold">Lens material</td>
+                                <td class="py-8 px-4 text-white">Sapphire-Grade Crystal</td>
+                                <td class="py-8 px-4 text-white">Ballistic Mineral Glass</td>
+                                <td class="py-8 px-4 text-white">Impact-Resistant Polymer</td>
+                            </tr>
+                            <tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors">
+                                <td class="py-8 px-4 text-on-surface-variant font-semibold">Connectivity</td>
+                                <td class="py-8 px-4 text-white">BLE 5.3 + NFC Pay</td>
+                                <td class="py-8 px-4 text-white">BLE 5.3 + GPS Global</td>
+                                <td class="py-8 px-4 text-white">BLE 5.3 + Neural Link</td>
+                            </tr>
+                            <tr class="border-b border-outline-variant/10 hover:bg-white/5 transition-colors">
+                                <td class="py-8 px-4 text-on-surface-variant font-semibold">Battery Life</td>
+                                <td class="py-8 px-4 text-white">Up to 10 Days</td>
+                                <td class="py-8 px-4 text-white">Up to 21 Days (Eco)</td>
+                                <td class="py-8 px-4 text-white">Up to 7 Days (Always-On)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <!-- Newsletter / Call to Action -->
+        <section class="relative py-stack-lg px-margin-mobile overflow-hidden">
+            <div class="max-w-4xl mx-auto glass-card p-12 rounded-2xl text-center relative z-10">
+                <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-white mb-4">Secure Your
+                    Unit</h2>
+                <p class="text-on-surface-variant mb-8 max-w-md mx-auto">Join the priority list for limited edition
+                    production runs and architectural updates.</p>
+                <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                    <input
+                        class="flex-grow bg-transparent border-b border-outline-variant focus:border-primary transition-colors py-3 px-2 font-technical-data text-white outline-none"
+                        placeholder="ENTER ACCESS CODE (EMAIL)" type="email" />
+                    <button
+                        class="bg-primary text-on-primary px-8 py-3 rounded-full font-label-caps text-label-caps btn-primary-glow whitespace-nowrap">
+                        INITIALIZE SYNC
+                    </button>
+                </form>
+            </div>
+            <!-- Background Decoration -->
+            <div
+                class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-full opacity-10 pointer-events-none">
+
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/20 w-full py-stack-lg">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-stack-md max-w-container-max mx-auto">
+            <div class="font-headline-lg text-headline-lg text-on-surface tracking-tighter">ORBIT</div>
+            <div
+                class="flex flex-wrap justify-center gap-stack-md font-label-caps text-label-caps text-on-tertiary-fixed-variant">
+                <a class="hover:text-primary transition-colors" href="privacy.html">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="terms.html">Terms of Service</a>
+                <a class="hover:text-primary transition-colors" href="#">Support</a>
+                <a class="hover:text-primary transition-colors" href="#">Contact</a>
+            </div>
+            <div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant opacity-50">
+                © 2026 ORBIT PRECISION INSTRUMENTS. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Subtle scroll reveal effect
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        function initCardEffects(card) {
+            card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+
+            card.addEventListener('mousemove', (e) => {
+                const img = card.querySelector('img');
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+
+                img.style.transform = `scale(1.1) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const img = card.querySelector('img');
+                img.style.transform = 'scale(1) rotateX(0) rotateY(0)';
+            });
+        }
+
+        // Fetch products and render
+        async function loadProducts() {
+            try {
+                // Fetch products and cart in parallel
+                const [productsRes, cartRes] = await Promise.all([
+                    fetch('/api/products'),
+                    fetch('/api/cart')
+                ]);
+
+                const products = await productsRes.json();
+
+                let cartItemIds = new Set();
+                if (cartRes.ok) {
+                    const cart = await cartRes.json();
+                    cart.forEach(item => cartItemIds.add(item.product_id)); // Use product_id, not id
+                }
+
+                const grid = document.getElementById('products-grid');
+                grid.innerHTML = '';
+
+                products.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'glass-card rounded-xl overflow-hidden flex flex-col group';
+
+                    const typeLabel = p.type === 'watch' ? 'ELITE SERIES' : 'ACCESSORY';
+                    const typeColor = p.type === 'watch' ? 'primary' : 'cyan-400';
+
+                    const inCart = cartItemIds.has(p.id);
+                    const btnClass = inCart
+                        ? "bg-green-500 text-white px-6 py-2 rounded-full font-label-caps text-[11px] transition-colors"
+                        : "bg-white text-black px-6 py-2 rounded-full font-label-caps text-[11px] hover:bg-primary transition-colors";
+                    const btnText = inCart ? "ADDED" : "Add to Cart";
+                    const btnAction = inCart ? `removeFromCart(${p.id})` : `addToCart(${p.id})`;
+
+                    card.innerHTML = `
+                    <div class="aspect-[4/5] relative overflow-hidden">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="${p.image_url}" alt="${p.name}"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6">
+                            <span class="bg-${typeColor}/20 text-${typeColor} px-3 py-1 rounded-full font-label-caps text-[10px] border border-${typeColor}/30">${typeLabel}</span>
+                        </div>
+                    </div>
+                    <div class="p-4 md:p-8 flex flex-col flex-grow">
+                        <h3 class="font-headline-lg text-lg md:text-2xl text-white mb-1 md:mb-2">${p.name}</h3>
+                        <p class="font-technical-data text-primary text-[10px] md:text-sm tracking-widest mb-2 md:mb-4">"Precision Engineered."</p>
+                        <p class="text-on-surface-variant text-xs md:text-sm mb-4 md:mb-8 leading-relaxed">${p.description}</p>
+                        <div class="mt-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-3 md:gap-0">
+                            <span class="font-headline-lg text-lg md:text-2xl text-white">$${p.price.toFixed(2)}</span>
+                            <div class="flex gap-2">
+                                <button id="cart-btn-${p.id}" onclick="${btnAction}" class="${btnClass}">
+                                    ${btnText}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                    grid.appendChild(card);
+                    initCardEffects(card);
+                });
+            } catch (err) {
+                console.error('Failed to load products:', err);
+            }
+        }
+
+        async function addToCart(productId) {
+            const btn = document.getElementById(`cart-btn-${productId}`);
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'ADDING...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/cart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId, quantity: 1 })
+                });
+
+                if (res.ok) {
+                    btn.innerHTML = 'ADDED';
+                    btn.className = "bg-green-500 text-white px-6 py-2 rounded-full font-label-caps text-[11px] transition-colors";
+                    btn.disabled = false;
+                    btn.setAttribute('onclick', `removeFromCart(${productId})`);
+                } else {
+                    const data = await res.json();
+                    if (res.status === 401) {
+                        window.location.href = 'login.html';
+                    } else {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        alert(data.error || 'Failed to add item');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                alert('Network error adding to cart');
+            }
+        }
+
+        async function removeFromCart(productId) {
+            const btn = document.getElementById(`cart-btn-${productId}`);
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'REMOVING...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/api/cart/${productId}`, {
+                    method: 'DELETE'
+                });
+
+                if (res.ok) {
+                    btn.innerHTML = 'Add to Cart';
+                    btn.className = "bg-white text-black px-6 py-2 rounded-full font-label-caps text-[11px] hover:bg-primary transition-colors";
+                    btn.disabled = false;
+                    btn.setAttribute('onclick', `addToCart(${productId})`);
+                } else {
+                    const data = await res.json();
+                    if (res.status === 401) {
+                        window.location.href = 'login.html';
+                    } else {
+                        btn.innerHTML = originalText;
+                        btn.disabled = false;
+                        alert(data.error || 'Failed to remove item');
+                    }
+                }
+            } catch (err) {
+                console.error(err);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                alert('Network error removing from cart');
+            }
+        }
+
+        loadProducts();
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                try {
+                    const res = await fetch('/api/auth/me');
+                    if (res.ok) {
+                        authBtn.textContent = 'LOG OUT';
+                        authBtn.className = 'active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                        authBtn.style = '';
+                        authBtn.onclick = () => {
+                            fetch('/api/auth/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
+                        };
+                    } else {
+                        authBtn.textContent = 'LOGIN';
+                        authBtn.className = 'active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
+                        authBtn.style = '';
+                        authBtn.onclick = () => {
+                            window.location.href = 'login.html';
+                        };
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

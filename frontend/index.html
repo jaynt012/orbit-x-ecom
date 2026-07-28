@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>ORBIT X | Beyond Precision</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#e2e2e2",
+                        "tertiary-fixed-dim": "#c1c7cf",
+                        "tertiary-container": "#cbd1d9",
+                        "primary-container": "#00e5ff",
+                        "on-primary": "#00363d",
+                        "on-tertiary": "#2b3137",
+                        "primary-fixed": "#9cf0ff",
+                        "secondary-container": "#4a4949",
+                        "on-tertiary-fixed": "#161c22",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-surface-variant": "#bac9cc",
+                        "surface-container-lowest": "#0c0f0f",
+                        "outline": "#849396",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#282a2b",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary-container": "#bab8b7",
+                        "surface-variant": "#333535",
+                        "primary": "#c3f5ff",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#00daf3",
+                        "tertiary-fixed": "#dde3eb",
+                        "on-primary-container": "#00626e",
+                        "outline-variant": "#3b494c",
+                        "surface-bright": "#37393a",
+                        "on-background": "#e2e2e2",
+                        "surface": "#121414",
+                        "secondary-fixed": "#e5e2e1",
+                        "inverse-surface": "#e2e2e2",
+                        "on-tertiary-fixed-variant": "#41474e",
+                        "on-primary-fixed": "#001f24",
+                        "surface-container-highest": "#333535",
+                        "on-tertiary-container": "#545a60",
+                        "primary-fixed-dim": "#00daf3",
+                        "inverse-primary": "#006875",
+                        "surface-dim": "#121414",
+                        "secondary": "#c8c6c5",
+                        "inverse-on-surface": "#2f3131",
+                        "background": "#121414",
+                        "surface-container": "#1e2020",
+                        "on-primary-fixed-variant": "#004f58",
+                        "on-secondary-fixed-variant": "#474646",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#313030",
+                        "surface-container-low": "#1a1c1c",
+                        "tertiary": "#e8edf5"
+                    },
+                    "fontFamily": {
+                        "technical-data": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Sora"],
+                        "headline-xl": ["Sora"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Sora"]
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+
+<body class="font-body-md" data-mode="connect">
+    <!-- Shared TopNavBar -->
+    <header class="fixed top-0 w-full z-50 glass border-b border-outline-variant px-6 md:px-10 py-3">
+        <div class="max-w-[1280px] mx-auto flex items-center justify-between whitespace-nowrap">
+            <div class="flex items-center gap-4 text-white">
+                <div class="size-6 text-primary-container">
+                    <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
+                            fill="currentColor"></path>
+                    </svg>
+                </div>
+                <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] font-headline-lg"><a
+                        href="index.html">ORBIT</a></h2>
+            </div>
+            <div class="hidden md:flex flex-1 justify-end gap-8">
+                <div class="flex items-center gap-9">
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                        href="products.html">Products</a>
+                    <a class="text-white text-sm font-medium leading-normal hover:text-primary-container transition-colors"
+                        href="profile.html">Profile</a>
+                    <a class="text-white hover:text-primary-container transition-colors flex items-center justify-center"
+                        href="cart.html">
+                        <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                    </a>
+                </div>
+                <a id="auth-btn"
+                    class="active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]">LOGIN</a>
+            </div>
+        </div>
+    </header>
+    <div class="h-[300vh] w-full relative">
+        <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden bg-[#0c0f0f]">
+            <canvas id="hero-canvas" class="w-full h-full object-cover"></canvas>
+            
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(0,229,255,0.08),transparent_50%)] pointer-events-none"></div>
+
+            <div id="hero-overlay-text" class="absolute inset-0 flex flex-col justify-center pb-[15vh] pl-4 md:pl-10 w-full pointer-events-none">
+                <div class="max-w-xl flex flex-col items-start">
+                    <h1 class="text-6xl md:text-8xl font-headline-xl text-white font-bold tracking-tight mb-2 drop-shadow-[0_0_30px_rgba(0,229,255,0.3)] glow-text">ORBIT X</h1>
+                    <p class="text-lg md:text-xl text-gray-400 font-body-md tracking-normal pl-3">Beyond precision</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <main>
+        <!-- Key Innovation Section -->
+        <section class="py-24 bg-background">
+            <div class="max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="grid md:grid-cols-2 gap-16 items-center">
+                    <div class="order-2 md:order-1">
+                        <span
+                            class="text-primary-container font-label-caps uppercase mb-4 block tracking-widest text-sm">Engineered
+                            Optics</span>
+                        <h2 class="text-4xl md:text-5xl font-headline-lg text-white mb-6 leading-tight">
+                            Pure Clarity.<br>Pure Performance.
+                        </h2>
+                        <p class="text-on-surface-variant text-lg mb-8 leading-relaxed">
+                            The largest and brightest display in its class. Our custom-engineered 2.01" TFT panel
+                            delivers over 600 nits of peak brightness, ensuring perfect legibility even under direct
+                            sunlight. With glassmorphism-inspired UI and ultra-narrow bezels, the screen feels
+                            boundless.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="p-6 glass rounded-2xl border-white/5 border">
+                                <div class="text-primary-container font-bold text-3xl mb-1">2.01"</div>
+                                <div class="text-xs text-on-surface-variant uppercase font-label-caps tracking-wider">
+                                    Display Area</div>
+                            </div>
+                            <div class="p-6 glass rounded-2xl border-white/5 border">
+                                <div class="text-primary-container font-bold text-3xl mb-1">600+</div>
+                                <div class="text-xs text-on-surface-variant uppercase font-label-caps tracking-wider">
+                                    Nits Brightness</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 rounded-3xl overflow-hidden">
+                        <img class="w-full aspect-square object-cover"
+                            alt="An extreme macro close-up of the Orbit X smartwatch screen displaying a detailed biometric graph."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnYgZqIc5RhpvVVkiKJlN8mpmQqx-Dho0O6r3K5eaNaIGCjGd1VKxgaR7zm-rqofId461Ix3yKVrJiyxp08DVAByDk2gfa2EXoEi4c8jZuuFBlsj_GGefddHWL9NZK_UMPBKSa8MqoClU-LNX6xrboN407GcPLLRNu0UTHXwdw0eg_GbupwPrEj9Ez5ua26NGWEFKafll8bff3qgz3l_8NSnhfWquRkqaKtjjFr2zrOIU3y8YfVsqdYD1lfdtAWxs9Dnu1susn_Oi_">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Features Grid -->
+        <section class="py-24 bg-background">
+            <div class="container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+                <h2 class="text-4xl md:text-5xl font-headline-lg text-white mb-4">Beyond the Horizon</h2>
+                <p class="text-on-surface-variant mb-16">The tools you need for the life you lead.</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Feature 1 -->
+                    <div class="glass p-10 rounded-2xl border border-white/5 text-left group">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-xl mb-8 group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container"
+                                data-icon="monitor_heart">monitor_heart</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">24/7 Health Monitoring</h3>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Advanced optical sensors track heart
+                            rate, SpO2 levels, and sleep patterns with medical-grade accuracy.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="glass p-10 rounded-2xl border border-white/5 text-left group">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-xl mb-8 group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container"
+                                data-icon="fitness_center">fitness_center</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Sport Mode+</h3>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Over 100 professional sports modes,
+                            from deep-sea diving to mountain trekking, tracked in real-time.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="glass p-10 rounded-2xl border border-white/5 text-left group">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-xl mb-8 group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container"
+                                data-icon="battery_charging_full">battery_charging_full</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Power That Lasts</h3>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">Our optimized OS delivers up to 15
+                            days of battery life on a single charge. Charge less, do more.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="glass p-10 rounded-2xl border border-white/5 text-left group">
+                        <div
+                            class="w-12 h-12 bg-primary-container/10 flex items-center justify-center rounded-xl mb-8 group-hover:bg-primary-container/20 transition-colors">
+                            <span class="material-symbols-outlined text-primary-container"
+                                data-icon="shield">shield</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-4">Built for Anything</h3>
+                        <p class="text-on-surface-variant text-sm leading-relaxed">IP68 military-grade durability.
+                            Dust-proof, water-resistant, and drop-tested for the most extreme environments.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Technical Specifications -->
+        <section class="py-24 bg-background">
+            <div class="max-w-[800px] mx-auto px-margin-mobile">
+                <h2 class="text-4xl font-headline-lg text-white mb-12 text-center">Technical Specifications</h2>
+                <div class="divide-y divide-white/10 border-y border-white/10">
+                    <div class="grid grid-cols-2 py-6">
+                        <div class="text-on-surface-variant font-technical-data text-xs uppercase tracking-widest">
+                            Display</div>
+                        <div class="text-white font-medium">2.01" TFT HD Curved Glass</div>
+                    </div>
+                    <div class="grid grid-cols-2 py-6">
+                        <div class="text-on-surface-variant font-technical-data text-xs uppercase tracking-widest">
+                            Resolution</div>
+                        <div class="text-white font-medium">410 x 502 Pixels, 332 PPI</div>
+                    </div>
+                    <div class="grid grid-cols-2 py-6">
+                        <div class="text-on-surface-variant font-technical-data text-xs uppercase tracking-widest">
+                            Bluetooth</div>
+                        <div class="text-white font-medium">v5.3 Ultra Low Energy</div>
+                    </div>
+                    <div class="grid grid-cols-2 py-6">
+                        <div class="text-on-surface-variant font-technical-data text-xs uppercase tracking-widest">
+                            Battery</div>
+                        <div class="text-white font-medium">350mAh (Up to 15 Days)</div>
+                    </div>
+                    <div class="grid grid-cols-2 py-6">
+                        <div class="text-on-surface-variant font-technical-data text-xs uppercase tracking-widest">
+                            Materials</div>
+                        <div class="text-white font-medium">Aero-grade Zinc Alloy, Fluororubber</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Product Showcase -->
+        <section class="py-24 bg-background">
+            <div class="container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-headline-lg text-white mb-4">Your Style, Your Orbit</h2>
+                    <p class="text-on-surface-variant">Switch watch faces and bands to match any occasion.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="relative rounded-[32px] overflow-hidden group h-[600px]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Sport Active watch face"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtQ3GwZjE87SslSniK_c9FxR_736VHl6TAZjbxwiOOfKUKJOE2ERhdmmVbgfnq8iKvn4t0yIaeaYmHlzrFi9x9_2NmUHGiXUAOquJ26rKuo5-z8cxStBFkPSMODfARE8OewSUV3MgTfdOtG0JjtNpLVUAzOquv87GJf48XVRHVReVIMXOhIj_TCU3Bp5lQPHWJKoVD98VOVLHc5ilMVRej5SXrblQRiMfr5EI3iQAyAF2S-gmjOgQfYkFUjkiUaNFPxxDCm6Jm7RGI">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-10 flex flex-col justify-end">
+                            <h4 class="text-white text-2xl font-bold">Sport Active</h4>
+                        </div>
+                    </div>
+                    <div class="relative rounded-[32px] overflow-hidden group h-[600px]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Executive Dark watch face"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxOpMRO7duXYnOnsrhYPmALpeXNQcx3XaOfy7hUgJpXY0Mm8GfZqRnoxOFXso9jJAJPC2OoxyrvLY5JBAuz3U396TqDz9UktNXROPpnmw0EHg2iF_3oGp3ofLf2o42nF4ksZr4XO53TPw3pgnJ9d6-C1rH0QUJLM9dPyqSa5MPWspfpfPCRXp9TFruCrnMsX-qeHAcv8HH-11zZAzSwr0eD9V4QGGQ6doHWqe8DTIx0eWdunssCZ7ZSb6NvIrTS_Dy5h50GXIFUAsr">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-10 flex flex-col justify-end">
+                            <h4 class="text-white text-2xl font-bold">Executive Dark</h4>
+                        </div>
+                    </div>
+                    <div class="relative rounded-[32px] overflow-hidden group h-[600px]">
+                        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                            alt="Explorer Green watch face"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg0iYsGnyzHfsr8m0QIYwxUXV0CoBMxz9tqT__G-3r-9kD9TUGl1jKQQuouvqKcVyRZ8rWZ-x0k6x7CcAaQVukt4FztjvPJokXJp6u4271PojioR1sortHnltmI2feQCEmVRP71jAI8Lv0QN8BITTPmwgI1ipkIFWnrS805si-vVn249ctEVPQxkRPA920EKgxVmLADrPVp8OasfeqPaYurd7GRzq4J0vxd-uiE5uA2Vi4NazPhwo1jFgxew3Ou_uOXLmtWPxtXYZm">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent p-10 flex flex-col justify-end">
+                            <h4 class="text-white text-2xl font-bold">Explorer Green</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Social Proof -->
+        <section class="py-32 bg-background border-y border-white/5">
+            <div class="max-w-[1000px] mx-auto px-margin-mobile text-center">
+                <div class="flex justify-center mb-10 gap-1">
+                    <span class="material-symbols-outlined text-primary-container" data-icon="star"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-primary-container" data-icon="star"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-primary-container" data-icon="star"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-primary-container" data-icon="star"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined text-primary-container" data-icon="star"
+                        style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <blockquote class="text-3xl md:text-5xl font-headline-lg text-white mb-12 italic leading-tight">
+                    "The best display I've seen on a watch. The brightness and clarity are simply unmatched in this
+                    price range."
+                </blockquote>
+                <div class="flex items-center justify-center gap-4">
+                    <div
+                        class="w-14 h-14 rounded-full overflow-hidden bg-surface-container-high border border-white/10">
+                        <img class="w-full h-full object-cover" alt="Tech Insider"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAps3G5IlAkWai-6Yu-cJI9OM4xvF_c4GK49pRH3dD7xe9SqganwrjziFF-TG48aP0F1eHJILS0MXGSzhNZKEBuP4BGBW_3g4XJ8TwyOFHQlK3ey9NUlXGgbP_NXdqUlNgQR1KH1jynwQon17v26oqWxZd-uh3WFmORNl3_W8FO2Wn6Rpxto9TRWlo2HY_Fvr3R5HU8H-aotSw0OPlBhi79TckBmE4TLWv_kUAgAbg_-P9dZrmjfWsrFumM-i02XUN9obfCT75daetb">
+                    </div>
+                    <div class="text-left">
+                        <div class="text-white font-bold text-lg">Tech Insider</div>
+                        <div class="text-on-surface-variant text-sm">Lead Gadget Analyst</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Final CTA Section (Cyan Background) -->
+        <section class="py-32 relative overflow-hidden bg-primary-container">
+            <div class="container-max mx-auto px-margin-mobile text-center relative z-10">
+                <h2 class="text-5xl md:text-7xl font-headline-xl text-on-primary-container mb-8 font-bold">Join the
+                    Orbit.<br>Get yours today.</h2>
+                <p class="text-on-primary-container/80 text-xl mb-12 max-w-2xl mx-auto">
+                    Limited edition launch pricing available for the next 48 hours. Secure your future on your wrist.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button
+                        class="bg-on-primary-container text-white px-12 py-5 rounded-2xl font-bold text-xl hover:opacity-90 transition-opacity"
+                        onclick="location.href='products.html'">
+                        Shop Now
+                    </button>
+                    <button
+                        class="bg-surface-container-lowest/20 backdrop-blur-md text-on-primary-container px-12 py-5 rounded-2xl font-bold text-xl hover:bg-surface-container-lowest/30 transition-colors border border-on-primary-container/10"
+                        onclick="location.href='cart.html'">
+                        Cart
+                    </button>
+                </div>
+                <div
+                    class="mt-12 flex items-center justify-center gap-10 text-on-primary-container font-technical-data text-xs uppercase tracking-widest font-medium">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg" data-icon="local_shipping">local_shipping</span>
+                        Free Global Shipping
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-lg"
+                            data-icon="workspace_premium">workspace_premium</span>
+                        2-Year Warranty
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-background py-20 px-6 md:px-10 border-t border-white/5">
+        <div class="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-2 text-white mb-8">
+                    <div class="size-6 text-primary-container">
+                        <svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"
+                                fill="currentColor"></path>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight font-headline-lg">ORBIT</span>
+                </div>
+                <p class="text-on-surface-variant text-sm mb-8 leading-relaxed">
+                    Pioneering the next generation of wearable technology with precision engineering and
+                    boundary-pushing design.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-8">Product</h4>
+                <ul class="space-y-4 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-white transition-colors" href="#">Orbit X</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Accessories</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Watch Faces</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Orbit App</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-8">Support</h4>
+                <ul class="space-y-4 text-on-surface-variant text-sm">
+                    <li><a class="hover:text-white transition-colors" href="#">Help Center</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Shipping &amp; Returns</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Warranty</a></li>
+                    <li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-8">Get In Touch</h4>
+                <p class="text-on-surface-variant text-sm mb-6">Get the latest updates on new features and collections.
+                </p>
+                <div class="flex">
+                    <input
+                        class="bg-surface-container-high border-none rounded-l-lg px-4 py-3 w-full focus:ring-1 focus:ring-primary-container text-white placeholder:text-on-surface-variant/50"
+                        placeholder="Email address" type="email">
+                    <button
+                        class="bg-primary-container text-on-primary-container px-6 py-3 rounded-r-lg font-bold">Join</button>
+                </div>
+            </div>
+        </div>
+        <div
+            class="max-w-[1280px] mx-auto mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-on-surface-variant/60">
+            <p>© 2026 ORBIT Technologies. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a class="hover:text-white transition-colors" href="privacy.html">Privacy Policy</a>
+                <a class="hover:text-white transition-colors" href="terms.html">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                try {
+                    const res = await fetch('/api/auth/me');
+                    if (res.ok) {
+                        authBtn.textContent = 'LOG OUT';
+                        authBtn.className = 'active:scale-95 transition-all text-white px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 cursor-pointer';
+                        authBtn.style = '';
+                        authBtn.onclick = () => {
+                            fetch('/api/auth/logout', { method: 'POST' }).then(() => window.location.href = 'login.html');
+                        };
+                    } else {
+                        authBtn.textContent = 'LOGIN';
+                        authBtn.className = 'active:scale-95 transition-all bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-caps text-[12px] uppercase tracking-widest cursor-pointer hover:opacity-90 shadow-[0_0_15px_rgba(0,229,255,0.4)]';
+                        authBtn.style = '';
+                        authBtn.onclick = () => {
+                            window.location.href = 'login.html';
+                        };
+                    }
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

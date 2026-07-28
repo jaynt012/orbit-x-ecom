@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ORBIT | Neural Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Sora:wght@100..900&amp;display=swap"
+    rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.05);
+    }
+
+    .neon-glow-primary {
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+    }
+
+    .blueprint-grid {
+      background-image: radial-gradient(circle, rgba(195, 245, 255, 0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    @keyframes pulse-cyan {
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(0, 229, 255, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 229, 255, 0);
+      }
+    }
+
+    .status-pulse {
+      animation: pulse-cyan 2s infinite;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#333535",
+            "secondary": "#c8c6c5",
+            "on-tertiary-container": "#545a60",
+            "on-secondary-fixed-variant": "#474646",
+            "on-primary": "#00363d",
+            "tertiary-fixed-dim": "#c1c7cf",
+            "tertiary-container": "#cbd1d9",
+            "inverse-primary": "#006875",
+            "outline-variant": "#3b494c",
+            "on-surface-variant": "#bac9cc",
+            "on-primary-fixed": "#001f24",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "background": "#121414",
+            "surface-container-lowest": "#0c0f0f",
+            "surface-bright": "#37393a",
+            "surface-dim": "#121414",
+            "on-secondary": "#313030",
+            "surface-variant": "#333535",
+            "surface": "#121414",
+            "on-primary-fixed-variant": "#004f58",
+            "error-container": "#93000a",
+            "tertiary-fixed": "#dde3eb",
+            "primary": "#c3f5ff",
+            "inverse-on-surface": "#2f3131",
+            "primary-container": "#00e5ff",
+            "tertiary": "#e8edf5",
+            "outline": "#849396",
+            "on-tertiary-fixed": "#161c22",
+            "on-primary-container": "#00626e",
+            "surface-tint": "#00daf3",
+            "surface-container-low": "#1a1c1c",
+            "secondary-fixed": "#e5e2e1",
+            "on-tertiary-fixed-variant": "#41474e",
+            "secondary-fixed-dim": "#c8c6c5",
+            "inverse-surface": "#e2e2e2",
+            "error": "#ffb4ab",
+            "surface-container-high": "#282a2b",
+            "secondary-container": "#4a4949",
+            "primary-fixed": "#9cf0ff",
+            "on-secondary-container": "#bab8b7",
+            "on-background": "#e2e2e2",
+            "on-secondary-fixed": "#1c1b1b",
+            "on-surface": "#e2e2e2",
+            "on-tertiary": "#2b3137",
+            "surface-container": "#1e2020",
+            "primary-fixed-dim": "#00daf3"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "stack-lg": "64px",
+            "container-max": "1440px",
+            "stack-md": "24px",
+            "margin-desktop": "80px",
+            "gutter": "24px",
+            "margin-mobile": "20px"
+          },
+          "fontFamily": {
+            "label-caps": ["Geist"],
+            "headline-lg-mobile": ["Sora"],
+            "headline-lg": ["Sora"],
+            "body-md": ["Inter"],
+            "technical-data": ["Geist"],
+            "headline-xl": ["Sora"]
+          },
+          "fontSize": {
+            "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "headline-lg": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "technical-data": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-xl": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary min-h-screen">
+  <!-- TopNavBar -->
+  <nav
+    class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(0,229,255,0.1)]">
+    <div
+      class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+      <div class="font-headline-lg text-headline-lg tracking-tighter text-primary dark:text-primary-fixed-dim"><a
+          href="index.html">ORBIT</a></div>
+      <div class="hidden md:flex items-center gap-stack-md">
+        <a class="font-technical-data text-technical-data text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300"
+          href="index.html">Home</a>
+        <a class="font-technical-data text-technical-data text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300"
+          href="products.html">Products</a>
+        <a class="font-technical-data text-technical-data text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-300"
+          href="about.html">About</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button
+          class="bg-error text-white px-6 py-2 rounded-full font-label-caps text-label-caps uppercase tracking-widest shadow-[0_0_15px_rgba(255,0,0,0.5)] bg-red-600 hover:bg-red-700 transition-all duration-300"
+          onclick="fetch('/api/auth/logout', {method: 'POST'}).then(() => window.location.href='login.html')">Log
+          Out</button>
+      </div>
+    </div>
+  </nav>
+  <main class="pt-20 pb-stack-lg blueprint-grid">
+    <!-- Profile Hero Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg pt-stack-lg">
+      <div class="grid md:grid-cols-12 gap-gutter items-center">
+        <!-- Neural Signature (Avatar) -->
+        <div class="md:col-span-4 flex justify-center">
+          <div class="relative p-1 rounded-full border border-primary/30 status-pulse">
+            <div
+              class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-primary/50 relative group">
+              <img
+                class="w-full h-full object-cover grayscale brightness-125 transition-all duration-700 group-hover:grayscale-0"
+                data-alt="A futuristic, high-contrast portrait of a person with glowing cyan fiber-optic highlights integrated into their skin. The background is a void-like obsidian black, and the lighting is sharp and cinematic, emphasizing a high-performance cybernetic aesthetic. The overall mood is cold, professional, and technologically advanced, fitting the premium ORBIT brand."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuARLqJUMk38xIA4XQYP2vwYApkM1iY1W3ICGasjTpe2w5-htPI_NBy8xyf0FqFjm92Y9TI3caICbU_XgDqnfU0G9IcXEpJes0X0x_yS4_JOs0kQpqNzp7_iENfltpmdrlAH6G12nAt5yQF7inLRJmbQ9lNV7dgFihJNhKV8SdM9I6ecR5HfsWsncmzUvkKcS_RmulWMFuXZrgZiFm104U1s-mJPyEh_Lz_jghr-l3m_xJeMxPahMR2naNU7KX5EuICNAT6lq4E-rxtJ">
+              <div class="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>
+              <div class="absolute inset-0 border-[10px] border-surface/40 rounded-full"></div>
+            </div>
+            <!-- Hexagonal Frame Decals -->
+            <div class="absolute -top-4 -left-4 text-primary opacity-50">
+              <span class="material-symbols-outlined text-[40px]">hexagon</span>
+            </div>
+            <div class="absolute -bottom-4 -right-4 text-primary opacity-50">
+              <span class="material-symbols-outlined text-[40px]">security</span>
+            </div>
+          </div>
+        </div>
+        <!-- Identity & Status -->
+        <div class="md:col-span-8 space-y-stack-md text-center md:text-left">
+          <div class="space-y-2">
+            <p id="profile-email" class="font-label-caps text-label-caps text-primary tracking-[0.3em] uppercase">Access
+              ID: LOADING...</p>
+            <h1 id="profile-name" class="font-headline-xl text-headline-xl tracking-tight text-on-surface">LOADING...
+            </h1>
+          </div>
+          <div class="flex flex-wrap justify-center md:justify-start gap-4">
+            <div class="flex items-center gap-2 px-4 py-2 glass-card rounded-full border-primary/20">
+              <span class="w-2 h-2 bg-primary rounded-full animate-pulse shadow-[0_0_8px_#c3f5ff]"></span>
+              <span class="font-technical-data text-technical-data text-on-surface-variant">Link Status: Active</span>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2 glass-card rounded-full border-primary/20">
+              <span class="material-symbols-outlined text-primary text-sm">settings_input_component</span>
+              <span class="font-technical-data text-technical-data text-on-surface-variant">System: Operational</span>
+            </div>
+            <div class="flex items-center gap-2 px-4 py-2 glass-card rounded-full border-primary/20">
+              <span class="material-symbols-outlined text-primary text-sm">shield</span>
+              <span class="font-technical-data text-technical-data text-on-surface-variant">Level 5 Clearance</span>
+            </div>
+          </div>
+          <div class="mt-8 flex gap-4">
+            <a href="orders.html"
+              class="inline-flex items-center gap-3 px-6 py-3 glass-card rounded-xl border-primary/30 hover:border-primary transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-primary">receipt_long</span>
+              <span class="font-technical-data font-bold text-white tracking-widest uppercase">My Orders Log</span>
+            </a>
+            <button id="logoutBtn"
+              class="inline-flex items-center gap-3 px-6 py-3 glass-card rounded-xl border-red-500/30 hover:border-red-500 hover:text-red-400 transition-colors cursor-pointer">
+              <span class="material-symbols-outlined text-red-500">logout</span>
+              <span class="font-technical-data font-bold text-white tracking-widest uppercase">Disconnect</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+    <!-- The Collection Section -->
+
+    <!-- Bio-Metrics & Data Bento Grid -->
+
+    <!-- Security Settings Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-lg">
+      <div class="glass-card p-margin-mobile md:p-12 rounded-[2rem] border-primary/10 relative overflow-hidden"
+        style="--mouse-x: 75px; --mouse-y: 432.3624267578125px;">
+        <div class="relative z-10">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md">Account Security</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-6 border border-outline-variant/20 rounded-xl">
+              <div>
+                <p class="font-technical-data text-on-surface">Primary Security Key</p>
+                <p class="text-[12px] text-on-surface-variant">Last updated 14 days ago</p>
+              </div><button
+                class="bg-surface-container-highest text-on-surface px-6 py-2 rounded font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all">Rotate
+                Key</button>
+            </div>
+            <div class="flex items-center justify-between p-6 border border-outline-variant/20 rounded-xl">
+              <div>
+                <p class="font-technical-data text-on-surface">Biometric 2FA</p>
+                <p class="text-[12px] text-on-surface-variant">Enabled: Neural + Retina Scan</p>
+              </div><label class="relative inline-flex items-center cursor-pointer"><input checked=""
+                  class="sr-only peer" type="checkbox">
+                <div
+                  class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer
+    class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-stack-lg border-t border-outline-variant/20">
+    <div
+      class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-stack-md max-w-container-max mx-auto">
+      <div class="font-headline-lg text-headline-lg text-on-surface">ORBIT</div>
+      <div class="flex gap-stack-md">
+        <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+          href="privacy.html">Privacy Policy</a>
+        <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+          href="terms.html">Terms of Service</a>
+        <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+          href="#">Support</a>
+        <a class="font-label-caps text-label-caps text-on-tertiary-fixed-variant hover:text-primary-fixed transition-colors"
+          href="#">Contact</a>
+      </div>
+      <div class="font-label-caps text-label-caps text-on-tertiary-fixed-variant">
+        © 2026 ORBIT PRECISION INSTRUMENTS. ALL RIGHTS RESERVED.
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Micro-interactions and subtle effects
+    document.querySelectorAll('.glass-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // Fetch user profile
+    async function loadProfile() {
+      try {
+        const res = await fetch('/api/auth/me');
+        if (!res.ok) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const user = await res.json();
+        document.getElementById('profile-name').textContent = user.name.toUpperCase();
+        document.getElementById('profile-email').textContent = `Access ID: ${user.email}`;
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = 'login.html';
+      } catch (err) {
+        console.error(err);
+      }
+    });
+
+    loadProfile();
+  </script>
+
+
+
+</body>
+
+</html>
