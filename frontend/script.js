@@ -1,87 +1,144 @@
 const html = document.documentElement;
+
 const canvas = document.getElementById("hero-canvas");
 const context = canvas.getContext("2d");
 
 const frameCount = 198;
-const currentFrame = index => (
-  `./frames/${index.toString().padStart(4, '0')}.webp`
-)
 
-const preloadImages = () => {
+const currentFrame = (index) =>
+  `./frames/${index.toString().padStart(4, "0")}.webp`;
+
+const images = [];
+
+let currentFrameIndex = 0;
+let lastFrame = -1;
+
+const container = document.querySelector(".h-\\[300vh\\]");
+const overlayText = document.getElementById("hero-overlay-text");
+
+// ---------- PRELOAD IMAGES ----------
+
+function preloadImages() {
+  let loaded = 0;
+
   for (let i = 0; i < frameCount; i++) {
-    const img = new Image();
-    img.src = currentFrame(i);
+    const image = new Image();
+
+    image.decoding = "async";
+    image.loading = "eager";
+
+    image.src = currentFrame(i);
+
+    image.onload = () => {
+      loaded++;
+
+      // Draw first frame immediately
+      if (i === 0) {
+        render(images[0]);
+      }
+
+      // Optional loading progress
+      // console.log(`${loaded}/${frameCount}`);
+    };
+
+    images.push(image);
   }
-};
+}
 
-const img = new Image();
-img.src = currentFrame(0);
+// ---------- CANVAS ----------
 
-// Set canvas dimensions and draw the image to cover the canvas
 function resizeCanvas() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-  render();
+
+  render(images[currentFrameIndex]);
 }
 
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener("resize", resizeCanvas);
 
-function render() {
-  if (!img.complete) return;
+// ---------- RENDER ----------
 
-  // Scale to cover the entire canvas (like object-fit: cover)
-  const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
-  const drawWidth = img.width * scale;
-  const drawHeight = img.height * scale;
+function render(image) {
+  if (!image) return;
+  if (!image.complete) return;
+
+  const scale = Math.max(
+    canvas.width / image.width,
+    canvas.height / image.height
+  );
+
+  const drawWidth = image.width * scale;
+  const drawHeight = image.height * scale;
 
   const x = (canvas.width - drawWidth) / 2;
   const y = (canvas.height - drawHeight) / 2;
 
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(img, x, y, drawWidth, drawHeight);
+
+  context.drawImage(
+    image,
+    x,
+    y,
+    drawWidth,
+    drawHeight
+  );
 }
 
-img.onload = function () {
-  resizeCanvas();
+// ---------- UPDATE FRAME ----------
+
+function updateFrame(frameIndex) {
+  if (frameIndex === lastFrame) return;
+
+  lastFrame = frameIndex;
+  currentFrameIndex = frameIndex;
+
+  requestAnimationFrame(() => {
+    render(images[frameIndex]);
+  });
 }
 
-const updateImage = index => {
-  img.src = currentFrame(index);
-  render();
-}
+// ---------- SCROLL ----------
 
-window.addEventListener('scroll', () => {
+function onScroll() {
   const scrollTop = html.scrollTop;
-  // Calculate based on the container's height (approx 300vh) rather than full page
-  const container = document.querySelector('.h-\\[300vh\\]');
-  const maxScrollTop = container ? (container.offsetHeight - window.innerHeight) : (window.innerHeight * 2);
 
-  // Clamp fraction between 0 and 1
+  const maxScrollTop = container
+    ? container.offsetHeight - window.innerHeight
+    : window.innerHeight * 2;
+
   let scrollFraction = scrollTop / maxScrollTop;
-  if (scrollFraction > 1) scrollFraction = 1;
-  if (scrollFraction < 0) scrollFraction = 0;
+
+  scrollFraction = Math.max(0, Math.min(scrollFraction, 1));
 
   const frameIndex = Math.min(
     frameCount - 1,
-    Math.floor(scrollFraction * frameCount)
+    Math.floor(scrollFraction * (frameCount - 1))
   );
 
-  requestAnimationFrame(() => updateImage(frameIndex))
+  updateFrame(frameIndex);
 
-  // Fade out hero text over the first 30% of scroll
-  const overlayText = document.getElementById('hero-overlay-text');
+  // ---------- HERO TEXT ----------
+
   if (overlayText) {
-    let opacity = 1 - (scrollFraction / 0.3);
-    if (opacity < 0) opacity = 0;
-    if (opacity > 1) opacity = 1;
-    
-    // Parallax effect: moves up by 40px max
-    let translateY = (scrollFraction / 0.3) * -40;
-    if (translateY < -40) translateY = -40;
+    const opacity = Math.max(0, 1 - scrollFraction / 0.3);
 
-    overlayText.style.opacity = opacity.toString();
+    const translateY = Math.max(
+      -40,
+      (scrollFraction / 0.3) * -40
+    );
+
+    overlayText.style.opacity = opacity;
+
     overlayText.style.transform = `translateY(${translateY}px)`;
   }
+}
+
+window.addEventListener("scroll", onScroll, {
+  passive: true,
 });
 
+// ---------- START ----------
+
 preloadImages();
+
+resizeCanvas();
