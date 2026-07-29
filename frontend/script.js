@@ -4,7 +4,7 @@ const context = canvas.getContext("2d");
 
 const frameCount = 198;
 const currentFrame = index => (
-  `./frames/${index.toString().padStart(4, '0')}.jpg`
+  `./frames/${index.toString().padStart(4, '0')}.webp`
 )
 
 const preloadImages = () => {

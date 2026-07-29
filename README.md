@@ -58,7 +58,7 @@ ORBIT-NEW/
     ├── terms.html          # Terms of service page
     ├── script.js           # 3D rendering and scroll logic
     ├── logo.png            # Brand logo and favicon
-    └── frames/             # (Not explicitly shown but required for 3D animation) Directory containing 200+ jpg frames for the scroll animation
+    └── frames/             # (Not explicitly shown but required for 3D animation) Directory containing 200+ webp frames for the scroll animation
 ```
 
 ---
